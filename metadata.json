@@ -1,0 +1,6 @@
+{
+  "name": "tricticle - GitHub Profile",
+  "description": "Web app rendering the imported tricticle/tricticle GitHub profile README and custom SVG wordmark.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}
