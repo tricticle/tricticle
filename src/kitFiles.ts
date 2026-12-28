@@ -16,10 +16,22 @@ import snakeLightUrl from '../assets/snake-light.svg?url';
 import snakeLightRaw from '../assets/snake-light.svg?raw';
 import readmeRaw from '../README.md?raw';
 import updateScriptRaw from '../scripts/update.mjs?raw';
+import svgRenderersRaw from '../scripts/svgRenderers.mjs?raw';
 import workflowRaw from '../.github/workflows/profile.yml?raw';
 import notifyWorkflowRaw from '../scripts/notify-profile.example.yml?raw';
 
+export type AssetKey =
+  | 'hero'
+  | 'marquee'
+  | 'experience'
+  | 'topProjects'
+  | 'recentRepos'
+  | 'stats'
+  | 'snakeDark'
+  | 'snakeLight';
+
 export interface KitAsset {
+  key: AssetKey;
   path: string;
   previewUrl: string;
   raw: string;
@@ -31,43 +43,49 @@ export interface KitAsset {
 export const USERNAME = 'tricticle';
 export const README_RAW = readmeRaw;
 export const UPDATE_SCRIPT_RAW = updateScriptRaw;
+export const SVG_RENDERERS_RAW = svgRenderersRaw;
 export const WORKFLOW_RAW = workflowRaw;
 export const NOTIFY_WORKFLOW_RAW = notifyWorkflowRaw;
 
 export const KIT_ASSETS: KitAsset[] = [
   {
+    key: 'hero',
     path: 'assets/hero.svg',
     previewUrl: heroUrl,
     raw: heroRaw,
     title: 'Hero Banner',
     dimensions: '900 × 330',
-    description: 'Animated iOS 27 Liquid Glass banner with Vighnesh Salvi, drifting optical caustics, and cycling subtitle lines.',
+    description: 'Live name, handle, repos, stars, contributions, top stack, and latest pushed repo.',
   },
   {
+    key: 'marquee',
     path: 'assets/marquee.svg',
     previewUrl: marqueeUrl,
     raw: marqueeRaw,
     title: 'Dynamic Stack Marquee',
     dimensions: '900 × 62',
-    description: 'Dynamically generated from real GitHub repository languages and topics on every sync.',
+    description: 'Ranked live from your GitHub repository languages and topics on every sync.',
   },
   {
+    key: 'experience',
     path: 'assets/experience.svg',
     previewUrl: experienceUrl,
     raw: experienceRaw,
     title: 'Experience & Education',
     dimensions: '900 × 340',
-    description: 'VELoop Rewards, Softweb (36+ sites), VNSGU BCA (Mar 2024), and both certifications.',
+    description: 'VELoop Rewards, Softweb (36+ sites), VNSGU BCA, certifications, and sync timestamp.',
   },
   {
+    key: 'topProjects',
     path: 'assets/top-projects.svg',
     previewUrl: topProjectsUrl,
     raw: topProjectsRaw,
     title: 'Dynamic Top Projects',
     dimensions: '900 × 260',
-    description: 'Automatically ranked by GitHub stars, forks, and recent push date.',
+    description: 'Regenerated live from top starred, forked, and recently active repositories.',
   },
   {
+    key: 'recentRepos',
     path: 'assets/recent-repos.svg',
     previewUrl: recentReposUrl,
     raw: recentReposRaw,
@@ -76,6 +94,7 @@ export const KIT_ASSETS: KitAsset[] = [
     description: 'Shows latest commit message, changed files, +add / -del line diffs, and short SHA.',
   },
   {
+    key: 'stats',
     path: 'assets/stats.svg',
     previewUrl: statsUrl,
     raw: statsRaw,
@@ -84,24 +103,26 @@ export const KIT_ASSETS: KitAsset[] = [
     description: 'Live public repos, stars earned, yearly contributions, and current streak.',
   },
   {
+    key: 'snakeDark',
     path: 'assets/snake-dark.svg',
     previewUrl: snakeDarkUrl,
     raw: snakeDarkRaw,
     title: 'Contribution Snake (Dark)',
-    dimensions: '900 × 170',
-    description: 'Replaced with your live contribution graph by Platane/snk in GitHub Actions.',
+    dimensions: '900 × 176',
+    description: 'Generated from your real 52-week GitHub contribution grid in dark Liquid Glass.',
   },
   {
+    key: 'snakeLight',
     path: 'assets/snake-light.svg',
     previewUrl: snakeLightUrl,
     raw: snakeLightRaw,
     title: 'Contribution Snake (Light)',
-    dimensions: '900 × 170',
-    description: 'Replaced with your live contribution graph by Platane/snk in GitHub Actions.',
+    dimensions: '900 × 176',
+    description: 'Generated from your real 52-week GitHub contribution grid in light Liquid Glass.',
   },
 ];
 
-export const ASSET_URLS = {
+export const ASSET_URLS: Record<AssetKey, string> = {
   hero: heroUrl,
   marquee: marqueeUrl,
   experience: experienceUrl,

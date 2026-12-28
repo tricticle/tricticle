@@ -27,16 +27,8 @@
       <stop offset="100%" stop-color="#071022" stop-opacity="1" />
     </linearGradient>
     <style>
-      .label {
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif;
-        font-size: 13.5px;
-        font-weight: 500;
-        fill: #e0f2fe;
-        letter-spacing: 0.25px;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .track { transform: translateX(0) !important; }
-      }
+      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #e0f2fe; letter-spacing: 0.25px; }
+      @media (prefers-reduced-motion: reduce) { .track { transform: translateX(0) !important; } }
     </style>
   </defs>
   <g clip-path="url(#railClip)">
@@ -44,8 +36,8 @@
     <rect width="900" height="62" fill="url(#railGlass)" />
     <g class="track">
       <text x="0" y="36" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   eleventy   ·   netlify   ·   Next.js   ·   Node.js   ·   Express.js   ·   </text>
-      <text x="2610" y="36" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   eleventy   ·   netlify   ·   Next.js   ·   Node.js   ·   Express.js   ·   </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-2610 0" dur="34s" repeatCount="indefinite" />
+      <text x="2645" y="36" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   eleventy   ·   netlify   ·   Next.js   ·   Node.js   ·   Express.js   ·   </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-2645 0" dur="34s" repeatCount="indefinite" />
     </g>
     <rect x="0" y="0" width="76" height="62" fill="url(#fadeLeft)" />
     <rect x="824" y="0" width="76" height="62" fill="url(#fadeRight)" />
