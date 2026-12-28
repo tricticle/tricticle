@@ -34,7 +34,7 @@
     <rect width="900" height="340" fill="url(#expGlow2)" />
     <rect x="20" y="20" width="548" height="300" rx="20" fill="url(#panelFill)" stroke="url(#panelEdge)" stroke-width="1.15" />
     <text x="44" y="54" class="sans" font-size="13" font-weight="600" letter-spacing="0.8" fill="#93c5fd">EXPERIENCE</text>
-    <text x="544" y="53" text-anchor="end" class="mono" font-size="10" fill="#64748b">Synced 2026-12-28 14:19 UTC</text>
+    <text x="544" y="53" text-anchor="end" class="mono" font-size="10" fill="#64748b">Synced 2026-12-28 14:34 UTC</text>
     <text x="44" y="88" class="sans" font-size="18" font-weight="600" fill="#f8fafc">VELoop Rewards</text>
     <text x="544" y="86" text-anchor="end" class="mono" font-size="11.5" fill="#bae6fd">Nov 2026 – Dec 2026</text>
     <text x="44" y="108" class="sans" font-size="12.5" font-weight="500" fill="#94a3b8">Full Stack Development Intern · Remote</text>
