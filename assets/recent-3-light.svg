@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="196" viewBox="0 0 400 196" role="img" aria-label="Recent commit on retrotitles">
+  <defs>
+    <clipPath id="rc_2_light"><rect width="400" height="196" rx="22" /></clipPath>
+    <linearGradient id="rcbg_2_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f7ff" />
+      <stop offset="100%" stop-color="#e3efff" />
+    </linearGradient>
+    <linearGradient id="rcg_2_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.82)" />
+      <stop offset="100%" stop-color="rgba(219,234,254,0.45)" />
+    </linearGradient>
+    <linearGradient id="rce_2_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.95)" />
+      <stop offset="55%" stop-color="rgba(59,130,246,0.22)" />
+      <stop offset="100%" stop-color="rgba(99,102,241,0.24)" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#rc_2_light)">
+    <rect width="400" height="196" fill="url(#rcbg_2_light)" />
+    <rect x="1" y="1" width="398" height="194" rx="21" fill="url(#rcg_2_light)" stroke="url(#rce_2_light)" stroke-width="1.25" />
+    <text x="24" y="42" class="sans" font-size="21" font-weight="700" fill="#0f172a">retrotitles</text>
+    <text x="376" y="41" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="#1d4ed8">JavaScript</text>
+    <text x="24" y="84" class="sans" font-size="15" font-weight="500" fill="#1e293b">fix: improve asset handling,</text>
+    <text x="24" y="105" class="sans" font-size="15" font-weight="500" fill="#1e293b">controls, and file backups</text>
+    <text x="24" y="138" class="mono" font-size="12.5" fill="#1d4ed8">Repository files updated</text>
+    <line x1="24" y1="154" x2="376" y2="154" stroke="rgba(15,23,42,0.1)" />
+    <text x="24" y="176" class="mono" font-size="12.5" fill="#475569">commit 1702688  ·  3d ago</text>
+  </g>
+</svg>

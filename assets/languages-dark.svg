@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" role="img" aria-label="Language breakdown across all repositories">
+  <defs>
+    <clipPath id="lgc_dark"><rect width="640" height="232" rx="26" /></clipPath>
+    <clipPath id="lgbar_dark"><rect x="40" y="74" width="560" height="18" rx="9" /></clipPath>
+    <linearGradient id="lgbg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="100%" stop-color="#0c1b3a" />
+    </linearGradient>
+    <linearGradient id="lgg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+      <stop offset="100%" stop-color="rgba(186,230,253,0.04)" />
+    </linearGradient>
+    <linearGradient id="lge_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.52)" />
+      <stop offset="55%" stop-color="rgba(186,230,253,0.18)" />
+      <stop offset="100%" stop-color="rgba(147,197,253,0.34)" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#lgc_dark)">
+    <rect width="640" height="232" fill="url(#lgbg_dark)" />
+    <rect x="16" y="16" width="608" height="200" rx="22" fill="url(#lgg_dark)" stroke="url(#lge_dark)" stroke-width="1.3" />
+    <text x="40" y="54" class="sans" font-size="14" font-weight="700" letter-spacing="0.8" fill="#7dd3fc">LANGUAGE BREAKDOWN</text>
+    <text x="600" y="54" text-anchor="end" class="mono" font-size="12.5" fill="#94a3b8">All public repos</text>
+    <g clip-path="url(#lgbar_dark)">
+      <rect x="40" y="74" width="560" height="18" fill="rgba(255,255,255,0.12)" />
+      <rect x="40.0" y="74" width="350.0" height="18" fill="#f59e0b" />
+      <rect x="390.0" y="74" width="140.0" height="18" fill="#3b82f6" />
+      <rect x="530.0" y="74" width="70.0" height="18" fill="#f97316" />
+    </g>
+    <circle cx="47" cy="127" r="6" fill="#f59e0b" />
+    <text x="62" y="132" class="sans" font-size="16" font-weight="600" fill="#ffffff">JavaScript</text>
+    <text x="306" y="132" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#94a3b8">62.5%</text>
+    <circle cx="337" cy="127" r="6" fill="#3b82f6" />
+    <text x="352" y="132" class="sans" font-size="16" font-weight="600" fill="#ffffff">TypeScript</text>
+    <text x="596" y="132" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#94a3b8">25.0%</text>
+    <circle cx="47" cy="161" r="6" fill="#f97316" />
+    <text x="62" y="166" class="sans" font-size="16" font-weight="600" fill="#ffffff">HTML</text>
+    <text x="306" y="166" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#94a3b8">12.5%</text>
+  </g>
+</svg>

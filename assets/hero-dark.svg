@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="304" viewBox="0 0 640 304" role="img" aria-label="Vighnesh Salvi — Full Stack Web Developer">
+  <defs>
+    <clipPath id="hc_dark"><rect width="640" height="304" rx="28" /></clipPath>
+    <clipPath id="hcard_dark"><rect x="18" y="18" width="604" height="268" rx="22" /></clipPath>
+    <linearGradient id="hbg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="52%" stop-color="#0c1b3a" />
+      <stop offset="100%" stop-color="#060c1a" />
+    </linearGradient>
+    <radialGradient id="ho1_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ho2_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ho3_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.36" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hgf_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+      <stop offset="100%" stop-color="rgba(186,230,253,0.04)" />
+    </linearGradient>
+    <linearGradient id="hge_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.52)" />
+      <stop offset="50%" stop-color="rgba(186,230,253,0.18)" />
+      <stop offset="100%" stop-color="rgba(147,197,253,0.34)" />
+    </linearGradient>
+    <linearGradient id="htitle_dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#bae6fd" />
+    </linearGradient>
+    <linearGradient id="hsheen_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <filter id="hblur_dark" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24" />
+    </filter>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+      .line { opacity: 0; transform: translateY(8px); }
+      .l1 { animation: cyc_dark 16s cubic-bezier(0.16,1,0.3,1) 0s infinite; }
+      .l2 { animation: cyc_dark 16s cubic-bezier(0.16,1,0.3,1) 4s infinite; }
+      .l3 { animation: cyc_dark 16s cubic-bezier(0.16,1,0.3,1) 8s infinite; }
+      .l4 { animation: cyc_dark 16s cubic-bezier(0.16,1,0.3,1) 12s infinite; }
+      @keyframes cyc_dark {
+        0% { opacity: 0; transform: translateY(8px); }
+        5% { opacity: 1; transform: translateY(0px); }
+        21% { opacity: 1; transform: translateY(0px); }
+        26% { opacity: 0; transform: translateY(-7px); }
+        100% { opacity: 0; transform: translateY(-7px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .l1 { opacity: 1 !important; transform: none !important; animation: none !important; }
+        .l2, .l3, .l4 { opacity: 0 !important; animation: none !important; }
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#hc_dark)">
+    <rect width="640" height="304" fill="url(#hbg_dark)" />
+    <g filter="url(#hblur_dark)">
+      <circle cx="150" cy="70" r="170" fill="url(#ho1_dark)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 48,22; -16,10; 0,0" dur="18s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="520" cy="110" r="155" fill="url(#ho2_dark)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -42,26; 14,-12; 0,0" dur="22s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="380" cy="260" r="145" fill="url(#ho3_dark)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -30,-20; 18,-6; 0,0" dur="20s" repeatCount="indefinite" />
+      </circle>
+    </g>
+    <g clip-path="url(#hcard_dark)">
+      <rect x="18" y="18" width="604" height="268" rx="22" fill="url(#hgf_dark)" />
+      <rect x="-260" y="0" width="210" height="330" fill="url(#hsheen_dark)" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-260,0; 920,0; 920,0" keyTimes="0;0.42;1" dur="9s" repeatCount="indefinite" additive="sum" />
+      </rect>
+    </g>
+    <rect x="18" y="18" width="604" height="268" rx="22" fill="none" stroke="url(#hge_dark)" stroke-width="1.4" />
+    <text x="48" y="72" class="sans" font-size="15" font-weight="600" fill="#7dd3fc">@tricticle  ·  Vapi, Gujarat, India</text>
+    <text x="46" y="138" class="sans" font-size="52" font-weight="700" letter-spacing="-1.6" fill="url(#htitle_dark)">Vighnesh Salvi</text>
+    <text x="48" y="169" class="sans" font-size="17" font-weight="500" fill="#e2e8f0">Full Stack Web Developer</text>
+    <rect x="46" y="192" width="548" height="46" rx="14" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" />
+    <g class="mono" font-size="15.5" font-weight="500" fill="#ffffff">
+      <text x="64" y="220" class="line l1">8 repos · 9 stars · 257 commits (1y)</text>
+      <text x="64" y="220" class="line l2">Latest: tricticle · chore: regenerate dynam…</text>
+      <text x="64" y="220" class="line l3">JavaScript · Docker · CI/CD · 36+ sites shipped</text>
+      <text x="64" y="220" class="line l4">Technical SEO · GEO · AEO · Gen AI</text>
+    </g>
+    <text x="48" y="264" class="sans" font-size="13.5" fill="#94a3b8">Next.js · React · Node.js · PostgreSQL · MongoDB · Docker</text>
+  </g>
+</svg>

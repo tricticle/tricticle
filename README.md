@@ -1,10 +1,18 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="Vighnesh Salvi — Full Stack Web Developer" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+  <img src="assets/hero-dark.svg" alt="Vighnesh Salvi — Full Stack Web Developer" width="100%" />
+</picture>
 
 <br />
 
-<img src="assets/marquee.svg" alt="Dynamic technical stack marquee" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/marquee-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/marquee-light.svg" />
+  <img src="assets/marquee-dark.svg" alt="Dynamic technical stack marquee" width="100%" />
+</picture>
 
 <br /><br />
 
@@ -32,7 +40,11 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 ### Experience & Education
 
 <div align="center">
-  <img src="assets/experience.svg" alt="Experience at VELoop Rewards and Softweb, BCA at VNSGU, and Certifications" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/experience-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/experience-light.svg" />
+    <img src="assets/experience-dark.svg" alt="Experience at VELoop Rewards and Softweb, BCA at VNSGU, and Certifications" width="100%" />
+  </picture>
 </div>
 
 ---
@@ -40,7 +52,9 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 ### Top Projects
 
 <div align="center">
-  <img src="assets/top-projects.svg" alt="Dynamically synced top projects" width="100%" />
+<!--TOP:START-->
+<a href="https://github.com/tricticle/wallipy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-1-light.svg" /><img alt="wallipy" src="assets/top-1-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/neXTwi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-2-light.svg" /><img alt="neXTwi" src="assets/top-2-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/wallipy-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-3-light.svg" /><img alt="wallipy-server" src="assets/top-3-dark.svg" width="280" /></picture></a>
+<!--TOP:END-->
 </div>
 
 ---
@@ -48,7 +62,10 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 ### Recently Updated Code
 
 <div align="center">
-  <img src="assets/recent-repos.svg" alt="Recently updated repositories and commit diffs" width="100%" />
+<!--RECENT:START-->
+<a href="https://github.com/tricticle/tricticle/commit/eb106184547f5e1d172cc5aaa4c4d0f021d4ed8b"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-1-light.svg" /><img alt="tricticle latest commit" src="assets/recent-1-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/developer_tools/commit/dc50a9854f3be2b6f4098913850b06efc74b92b2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-2-light.svg" /><img alt="developer_tools latest commit" src="assets/recent-2-dark.svg" width="400" /></picture></a>
+<a href="https://github.com/tricticle/retrotitles/commit/170268895be9d7a3504cc59ead524d8b7af556b3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-3-light.svg" /><img alt="retrotitles latest commit" src="assets/recent-3-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/veloop_APPLE_WORM/commit/0beabe2033d64a2cc019ffd008c028cdda50df4e"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-4-light.svg" /><img alt="veloop_APPLE_WORM latest commit" src="assets/recent-4-dark.svg" width="400" /></picture></a>
+<!--RECENT:END-->
 </div>
 
 ---
@@ -56,7 +73,35 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 ### Numbers
 
 <div align="center">
-  <img src="assets/stats.svg" alt="Developer numbers summary" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+    <img src="assets/stats-dark.svg" alt="Developer numbers summary" width="100%" />
+  </picture>
+</div>
+
+---
+
+### Languages
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg" />
+    <img src="assets/languages-dark.svg" alt="Byte-weighted language breakdown across repositories" width="100%" />
+  </picture>
+</div>
+
+---
+
+### Activity
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg" />
+    <img src="assets/activity-dark.svg" alt="90-day contribution sparkline and milestones" width="100%" />
+  </picture>
 </div>
 
 ---
@@ -75,6 +120,6 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--UPDATED:START-->
-<sub>Auto-synced on every push & hourly via GitHub Actions · Last sync: <b>2026-12-28 14:34 UTC</b></sub>
+<sub>Auto-synced on every push &amp; hourly via GitHub Actions · Last sync: <b>28 Dec 2026, 08:13 PM IST</b></sub>
 <!--UPDATED:END-->
 </div>

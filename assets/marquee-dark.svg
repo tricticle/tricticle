@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="58" viewBox="0 0 640 58" role="img" aria-label="Dynamic tech stack marquee">
+  <defs>
+    <clipPath id="mq_dark"><rect x="1" y="1" width="638" height="56" rx="18" /></clipPath>
+    <linearGradient id="mqbg_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="50%" stop-color="#0c1b3a" />
+      <stop offset="100%" stop-color="#050914" />
+    </linearGradient>
+    <linearGradient id="mqg_dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+      <stop offset="100%" stop-color="rgba(186,230,253,0.04)" />
+    </linearGradient>
+    <linearGradient id="mqe_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(186,230,253,0.18)" />
+      <stop offset="50%" stop-color="rgba(255,255,255,0.52)" />
+      <stop offset="100%" stop-color="rgba(186,230,253,0.18)" />
+    </linearGradient>
+    <linearGradient id="mqfl_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#071022" stop-opacity="1" />
+      <stop offset="100%" stop-color="#071022" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mqfr_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#071022" stop-opacity="0" />
+      <stop offset="100%" stop-color="#071022" stop-opacity="1" />
+    </linearGradient>
+    <style>
+      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #ffffff; letter-spacing: 0.2px; }
+      @media (prefers-reduced-motion: reduce) { .track { transform: translateX(0) !important; } }
+    </style>
+  </defs>
+  <g clip-path="url(#mq_dark)">
+    <rect width="640" height="58" fill="url(#mqbg_dark)" />
+    <rect width="640" height="58" fill="url(#mqg_dark)" />
+    <g class="track">
+      <text x="0" y="35" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   Next.js   ·   React   ·   Node.js   ·   Express.js   ·   PostgreSQL   ·   Drizzle ORM   ·   MongoDB   ·   PHP   ·   Docker   ·   CI/CD   ·   Technical SEO   ·   </text>
+      <text x="1833" y="35" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   Next.js   ·   React   ·   Node.js   ·   Express.js   ·   PostgreSQL   ·   Drizzle ORM   ·   MongoDB   ·   PHP   ·   Docker   ·   CI/CD   ·   Technical SEO   ·   </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1833 0" dur="32s" repeatCount="indefinite" />
+    </g>
+    <rect x="0" y="0" width="56" height="58" fill="url(#mqfl_dark)" />
+    <rect x="584" y="0" width="56" height="58" fill="url(#mqfr_dark)" />
+  </g>
+  <rect x="1" y="1" width="638" height="56" rx="18" fill="none" stroke="url(#mqe_dark)" stroke-width="1.25" />
+</svg>

@@ -12,6 +12,19 @@ export function truncate(str = '', max = 56) {
   return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
 }
 
+export function formatIst(date = new Date()) {
+  const fmt = new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
+  return `${fmt.format(date).replace(/\b(am|pm)\b/i, (m) => m.toUpperCase())} IST`;
+}
+
 export function relativeDate(iso) {
   if (!iso) return 'recently';
   const d = new Date(iso);
@@ -29,7 +42,7 @@ export function relativeDate(iso) {
   return `${Math.floor(months / 12)}y ago`;
 }
 
-function wrapLines(text, maxChars = 34, maxLines = 3) {
+function wrapLines(text, maxChars = 32, maxLines = 3) {
   const words = String(text || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   if (words.length === 0) return ['Active repository on GitHub.'];
   const lines = [];
@@ -52,12 +65,88 @@ function wrapLines(text, maxChars = 34, maxLines = 3) {
   return lines.slice(0, maxLines);
 }
 
-export function buildDynamicMarqueeTerms(repos = []) {
+function themePalette(mode = 'dark') {
+  const isDark = mode === 'dark';
+  return isDark
+    ? {
+        isDark: true,
+        bgA: '#050914',
+        bgB: '#0c1b3a',
+        bgC: '#060c1a',
+        glassA: 'rgba(255,255,255,0.12)',
+        glassB: 'rgba(186,230,253,0.04)',
+        edgeA: 'rgba(255,255,255,0.52)',
+        edgeB: 'rgba(186,230,253,0.18)',
+        edgeC: 'rgba(147,197,253,0.34)',
+        title: '#ffffff',
+        titleGradA: '#ffffff',
+        titleGradB: '#bae6fd',
+        text: '#e2e8f0',
+        muted: '#94a3b8',
+        accent: '#7dd3fc',
+        accent2: '#a5b4fc',
+        divider: 'rgba(255,255,255,0.12)',
+        fade: '#071022',
+        pillBg: 'rgba(255,255,255,0.07)',
+        pillEdge: 'rgba(255,255,255,0.16)',
+        orb1: '#3b82f6',
+        orb2: '#67e8f9',
+        orb3: '#818cf8',
+        orbOpacity1: '0.62',
+        orbOpacity2: '0.42',
+        orbOpacity3: '0.36',
+      }
+    : {
+        isDark: false,
+        bgA: '#f2f7ff',
+        bgB: '#e3efff',
+        bgC: '#eef4ff',
+        glassA: 'rgba(255,255,255,0.82)',
+        glassB: 'rgba(219,234,254,0.45)',
+        edgeA: 'rgba(255,255,255,0.95)',
+        edgeB: 'rgba(59,130,246,0.22)',
+        edgeC: 'rgba(99,102,241,0.24)',
+        title: '#0f172a',
+        titleGradA: '#0f172a',
+        titleGradB: '#1d4ed8',
+        text: '#1e293b',
+        muted: '#475569',
+        accent: '#1d4ed8',
+        accent2: '#4338ca',
+        divider: 'rgba(15,23,42,0.1)',
+        fade: '#eaf2ff',
+        pillBg: 'rgba(255,255,255,0.68)',
+        pillEdge: 'rgba(37,99,235,0.18)',
+        orb1: '#60a5fa',
+        orb2: '#7dd3fc',
+        orb3: '#a5b4fc',
+        orbOpacity1: '0.44',
+        orbOpacity2: '0.38',
+        orbOpacity3: '0.32',
+      };
+}
+
+export const LANGUAGE_COLORS = {
+  TypeScript: '#3b82f6',
+  JavaScript: '#f59e0b',
+  PHP: '#818cf8',
+  HTML: '#f97316',
+  CSS: '#38bdf8',
+  Python: '#22c55e',
+  Java: '#ef4444',
+  C: '#94a3b8',
+  'C++': '#ec4899',
+  Shell: '#10b981',
+  Kotlin: '#a855f7',
+  Dockerfile: '#0ea5e9',
+  SVG: '#2dd4bf',
+};
+
+export function buildDynamicMarqueeTerms(repos = [], languageBreakdown = []) {
+  const rankedLangs = languageBreakdown.map((l) => l.name);
   const counts = new Map();
   for (const repo of repos) {
-    if (repo.language) {
-      counts.set(repo.language, (counts.get(repo.language) || 0) + 3);
-    }
+    if (repo.language) counts.set(repo.language, (counts.get(repo.language) || 0) + 3);
     if (Array.isArray(repo.topics)) {
       for (const topic of repo.topics) {
         const label = String(topic).trim();
@@ -65,7 +154,7 @@ export function buildDynamicMarqueeTerms(repos = []) {
       }
     }
   }
-  const ranked = [...counts.entries()]
+  const rankedTopics = [...counts.entries()]
     .sort((a, b) => b[1] - a[1])
     .map(([name]) => name);
 
@@ -81,564 +170,612 @@ export function buildDynamicMarqueeTerms(repos = []) {
     'PHP',
     'Docker',
     'CI/CD',
-    'Tailwind CSS',
     'Technical SEO',
   ];
 
   const seen = new Set();
   const merged = [];
-  for (const item of [...ranked, ...baseline]) {
+  for (const item of [...rankedLangs, ...rankedTopics, ...baseline]) {
     const key = item.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
     merged.push(item);
-    if (merged.length >= 22) break;
+    if (merged.length >= 20) break;
   }
   return merged;
 }
 
-export function renderHeroSvg({
-  name = 'Vighnesh Salvi',
-  handle = '@tricticle',
-  location = 'Vapi, Gujarat, India',
-  publicRepos = 0,
-  totalStars = 0,
-  contributionsTotal = 0,
-  topLanguage = 'TypeScript',
-  latestRepo = null,
-}) {
-  const line1 = `${publicRepos} public repos · ${totalStars} stars · ${contributionsTotal} contributions (1y)`;
+export function renderHeroSvg(
+  {
+    name = 'Vighnesh Salvi',
+    handle = '@tricticle',
+    location = 'Vapi, Gujarat, India',
+    publicRepos = 0,
+    totalStars = 0,
+    contributionsTotal = 0,
+    topLanguage = 'TypeScript',
+    latestRepo = null,
+  },
+  mode = 'dark',
+) {
+  const p = themePalette(mode);
+  const line1 = `${publicRepos} repos · ${totalStars} stars · ${contributionsTotal} commits (1y)`;
   const line2 = latestRepo
-    ? truncate(`Latest push: ${latestRepo.name} · ${latestRepo.latestCommit?.message || relativeDate(latestRepo.pushed_at)}`, 64)
-    : 'MERN & Next.js · TypeScript · Drizzle ORM · Neon PostgreSQL';
-  const line3 = `Top stack: ${topLanguage} · Docker & CI/CD · 36+ production websites shipped`;
-  const line4 = 'Technical SEO · GEO · AEO · Generative AI & Digital Marketing';
+    ? truncate(`Latest: ${latestRepo.name} · ${latestRepo.latestCommit?.message || relativeDate(latestRepo.pushed_at)}`, 44)
+    : 'Next.js · TypeScript · Drizzle · Neon PG';
+  const line3 = `${topLanguage} · Docker · CI/CD · 36+ sites shipped`;
+  const line4 = 'Technical SEO · GEO · AEO · Gen AI';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="${escXml(name)} — Full Stack Web Developer">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="304" viewBox="0 0 640 304" role="img" aria-label="${escXml(name)} — Full Stack Web Developer">
   <defs>
-    <clipPath id="heroClip"><rect x="0" y="0" width="900" height="330" rx="28" /></clipPath>
-    <clipPath id="cardClip"><rect x="24" y="24" width="852" height="282" rx="24" /></clipPath>
-    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050914" />
-      <stop offset="48%" stop-color="#0a1630" />
-      <stop offset="100%" stop-color="#060c1a" />
+    <clipPath id="hc_${mode}"><rect width="640" height="304" rx="28" /></clipPath>
+    <clipPath id="hcard_${mode}"><rect x="18" y="18" width="604" height="268" rx="22" /></clipPath>
+    <linearGradient id="hbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="52%" stop-color="${p.bgB}" />
+      <stop offset="100%" stop-color="${p.bgC}" />
     </linearGradient>
-    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.72" />
-      <stop offset="55%" stop-color="#1d4ed8" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+    <radialGradient id="ho1_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb1}" stop-opacity="${p.orbOpacity1}" />
+      <stop offset="100%" stop-color="${p.orb1}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.46" />
-      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    <radialGradient id="ho2_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb2}" stop-opacity="${p.orbOpacity2}" />
+      <stop offset="100%" stop-color="${p.orb2}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="orbIris" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.44" />
-      <stop offset="60%" stop-color="#4338ca" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#4338ca" stop-opacity="0" />
+    <radialGradient id="ho3_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb3}" stop-opacity="${p.orbOpacity3}" />
+      <stop offset="100%" stop-color="${p.orb3}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="orbPearl" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.22" />
-      <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="glassFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
-      <stop offset="42%" stop-color="#e0f2fe" stop-opacity="0.05" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.09" />
+    <linearGradient id="hgf_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
     </linearGradient>
-    <linearGradient id="glassEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
-      <stop offset="28%" stop-color="#bae6fd" stop-opacity="0.24" />
-      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.34" />
+    <linearGradient id="hge_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="50%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
     </linearGradient>
-    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="htitle_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.titleGradA}" />
+      <stop offset="100%" stop-color="${p.titleGradB}" />
+    </linearGradient>
+    <linearGradient id="hsheen_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-      <stop offset="22%" stop-color="#ffffff" stop-opacity="0.7" />
-      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.38" />
-      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.58" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="${p.isDark ? '0.16' : '0.42'}" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.08" />
-      <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.18" />
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.08" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-    </linearGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="52%" stop-color="#e0f2fe" />
-      <stop offset="100%" stop-color="#bfdbfe" />
-    </linearGradient>
-    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.04" />
-      <stop offset="35%" stop-color="#bae6fd" stop-opacity="0.28" />
-      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.2" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02" />
-    </linearGradient>
-    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+    <filter id="hblur_${mode}" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="24" />
-    </filter>
-    <filter id="ribbonBlur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" />
     </filter>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
       .line { opacity: 0; transform: translateY(8px); }
-      .l1 { animation: cycleLine 16s cubic-bezier(0.16, 1, 0.3, 1) 0s infinite; }
-      .l2 { animation: cycleLine 16s cubic-bezier(0.16, 1, 0.3, 1) 4s infinite; }
-      .l3 { animation: cycleLine 16s cubic-bezier(0.16, 1, 0.3, 1) 8s infinite; }
-      .l4 { animation: cycleLine 16s cubic-bezier(0.16, 1, 0.3, 1) 12s infinite; }
-      @keyframes cycleLine {
-        0%   { opacity: 0; transform: translateY(8px); }
-        4%   { opacity: 1; transform: translateY(0px); }
-        21%  { opacity: 1; transform: translateY(0px); }
-        26%  { opacity: 0; transform: translateY(-7px); }
+      .l1 { animation: cyc_${mode} 16s cubic-bezier(0.16,1,0.3,1) 0s infinite; }
+      .l2 { animation: cyc_${mode} 16s cubic-bezier(0.16,1,0.3,1) 4s infinite; }
+      .l3 { animation: cyc_${mode} 16s cubic-bezier(0.16,1,0.3,1) 8s infinite; }
+      .l4 { animation: cyc_${mode} 16s cubic-bezier(0.16,1,0.3,1) 12s infinite; }
+      @keyframes cyc_${mode} {
+        0% { opacity: 0; transform: translateY(8px); }
+        5% { opacity: 1; transform: translateY(0px); }
+        21% { opacity: 1; transform: translateY(0px); }
+        26% { opacity: 0; transform: translateY(-7px); }
         100% { opacity: 0; transform: translateY(-7px); }
       }
-      @keyframes caretBlink {
-        0%, 49% { opacity: 1; }
-        50%, 100% { opacity: 0.15; }
-      }
-      .caret { animation: caretBlink 1.1s steps(1, end) infinite; }
       @media (prefers-reduced-motion: reduce) {
         .l1 { opacity: 1 !important; transform: none !important; animation: none !important; }
         .l2, .l3, .l4 { opacity: 0 !important; animation: none !important; }
-        .caret { animation: none !important; }
       }
     </style>
   </defs>
-  <g clip-path="url(#heroClip)">
-    <rect width="900" height="330" fill="url(#bgBase)" />
-    <g filter="url(#softBlur)">
-      <circle cx="210" cy="80" r="190" fill="url(#orbBlue)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 55,22; -18,12; 0,0" dur="18s" repeatCount="indefinite" />
+  <g clip-path="url(#hc_${mode})">
+    <rect width="640" height="304" fill="url(#hbg_${mode})" />
+    <g filter="url(#hblur_${mode})">
+      <circle cx="150" cy="70" r="170" fill="url(#ho1_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 48,22; -16,10; 0,0" dur="18s" repeatCount="indefinite" />
       </circle>
-      <circle cx="720" cy="115" r="175" fill="url(#orbCyan)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -48,28; 16,-14; 0,0" dur="22s" repeatCount="indefinite" />
+      <circle cx="520" cy="110" r="155" fill="url(#ho2_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -42,26; 14,-12; 0,0" dur="22s" repeatCount="indefinite" />
       </circle>
-      <circle cx="620" cy="285" r="155" fill="url(#orbIris)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; -35,-24; 22,-8; 0,0" dur="20s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="340" cy="270" r="145" fill="url(#orbPearl)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 38,-18; -12,10; 0,0" dur="24s" repeatCount="indefinite" />
+      <circle cx="380" cy="260" r="145" fill="url(#ho3_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -30,-20; 18,-6; 0,0" dur="20s" repeatCount="indefinite" />
       </circle>
     </g>
-    <path d="M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68" fill="none" stroke="url(#ribbonGrad)" stroke-width="26" stroke-linecap="round" filter="url(#ribbonBlur)">
-      <animate attributeName="d" dur="14s" repeatCount="indefinite" values="M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68; M-40,235 C180,150 360,310 570,150 C710,40 820,165 940,86; M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68" />
-    </path>
-    <path d="M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2">
-      <animate attributeName="d" dur="14s" repeatCount="indefinite" values="M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68; M-40,235 C180,150 360,310 570,150 C710,40 820,165 940,86; M-40,255 C160,120 340,340 560,165 C700,55 810,145 940,68" />
-    </path>
-    <g clip-path="url(#cardClip)">
-      <rect x="24" y="24" width="852" height="282" rx="24" fill="url(#glassFill)" />
-      <rect x="-320" y="0" width="260" height="360" fill="url(#sheenGrad)" transform="skewX(-18)">
-        <animateTransform attributeName="transform" type="translate" values="-280,0; 1180,0; 1180,0" keyTimes="0;0.42;1" dur="9s" repeatCount="indefinite" additive="sum" />
+    <g clip-path="url(#hcard_${mode})">
+      <rect x="18" y="18" width="604" height="268" rx="22" fill="url(#hgf_${mode})" />
+      <rect x="-260" y="0" width="210" height="330" fill="url(#hsheen_${mode})" transform="skewX(-18)">
+        <animateTransform attributeName="transform" type="translate" values="-260,0; 920,0; 920,0" keyTimes="0;0.42;1" dur="9s" repeatCount="indefinite" additive="sum" />
       </rect>
     </g>
-    <rect x="24" y="24" width="852" height="282" rx="24" fill="none" stroke="url(#glassEdge)" stroke-width="1.35" />
-    <line x1="76" y1="25" x2="824" y2="25" stroke="url(#rimHighlight)" stroke-width="1.4" />
-    <g transform="translate(742, 165)">
-      <circle r="76" fill="#ffffff" fill-opacity="0.04" stroke="#bae6fd" stroke-opacity="0.24" stroke-width="1.1" />
-      <circle r="54" fill="#60a5fa" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1" />
-      <circle r="30" fill="#e0f2fe" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" />
-      <text x="0" y="7" text-anchor="middle" class="mono" font-size="18" font-weight="600" fill="#e0f2fe" fill-opacity="0.9">&lt;/&gt;</text>
-      <circle cx="0" cy="-76" r="3.5" fill="#e0f2fe" fill-opacity="0.9">
-        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="14s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="54" cy="0" r="2.5" fill="#93c5fd" fill-opacity="0.8">
-        <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="10s" repeatCount="indefinite" />
-      </circle>
+    <rect x="18" y="18" width="604" height="268" rx="22" fill="none" stroke="url(#hge_${mode})" stroke-width="1.4" />
+    <text x="48" y="72" class="sans" font-size="15" font-weight="600" fill="${p.accent}">${escXml(handle)}  ·  ${escXml(location)}</text>
+    <text x="46" y="138" class="sans" font-size="52" font-weight="700" letter-spacing="-1.6" fill="url(#htitle_${mode})">${escXml(name)}</text>
+    <text x="48" y="169" class="sans" font-size="17" font-weight="500" fill="${p.text}">Full Stack Web Developer</text>
+    <rect x="46" y="192" width="548" height="46" rx="14" fill="${p.pillBg}" stroke="${p.pillEdge}" stroke-width="1.1" />
+    <g class="mono" font-size="15.5" font-weight="500" fill="${p.title}">
+      <text x="64" y="220" class="line l1">${escXml(line1)}</text>
+      <text x="64" y="220" class="line l2">${escXml(line2)}</text>
+      <text x="64" y="220" class="line l3">${escXml(line3)}</text>
+      <text x="64" y="220" class="line l4">${escXml(line4)}</text>
     </g>
-    <text x="64" y="88" class="sans" font-size="13.5" font-weight="500" letter-spacing="0.3" fill="#bae6fd" fill-opacity="0.95">${escXml(handle)}  ·  ${escXml(location)}  ·  Full Stack Web Developer</text>
-    <text x="62" y="158" class="sans" font-size="56" font-weight="700" letter-spacing="-1.6" fill="url(#titleGrad)">${escXml(name)}</text>
-    <rect x="64" y="182" width="568" height="40" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" />
-    <g class="mono" font-size="13.5" font-weight="500" fill="#e0f2fe">
-      <text x="82" y="207" class="line l1">${escXml(line1)}</text>
-      <text x="82" y="207" class="line l2">${escXml(line2)}</text>
-      <text x="82" y="207" class="line l3">${escXml(line3)}</text>
-      <text x="82" y="207" class="line l4">${escXml(line4)}</text>
-    </g>
-    <rect x="614" y="195" width="2.5" height="15" rx="1" fill="#93c5fd" class="caret" />
-    <text x="64" y="264" class="sans" font-size="13.5" font-weight="400" fill="#cbd5e1" fill-opacity="0.92">Building fast, secure full-stack web apps with Next.js, Node.js, PostgreSQL, MongoDB &amp; Docker.</text>
+    <text x="48" y="264" class="sans" font-size="13.5" fill="${p.muted}">Next.js · React · Node.js · PostgreSQL · MongoDB · Docker</text>
   </g>
 </svg>
 `;
 }
 
-export function renderMarqueeSvg(terms = []) {
+export function renderMarqueeSvg(terms = [], mode = 'dark') {
+  const p = themePalette(mode);
   const safeTerms = terms.length > 0 ? terms : buildDynamicMarqueeTerms([]);
   const line = `${safeTerms.join('   ·   ')}   ·   `;
-  const estimatedWidth = Math.max(1200, Math.round(line.length * 7.6));
+  const estimatedWidth = Math.max(1050, Math.round(line.length * 8.9));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="Dynamic tech stack marquee">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="58" viewBox="0 0 640 58" role="img" aria-label="Dynamic tech stack marquee">
   <defs>
-    <clipPath id="railClip"><rect x="1" y="1" width="898" height="60" rx="20" /></clipPath>
-    <linearGradient id="railBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#071022" />
-      <stop offset="50%" stop-color="#0e1e3f" />
-      <stop offset="100%" stop-color="#071022" />
+    <clipPath id="mq_${mode}"><rect x="1" y="1" width="638" height="56" rx="18" /></clipPath>
+    <linearGradient id="mqbg_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="50%" stop-color="${p.bgB}" />
+      <stop offset="100%" stop-color="${p.bgA}" />
     </linearGradient>
-    <linearGradient id="railGlass" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.14" />
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.04" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.08" />
+    <linearGradient id="mqg_${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
     </linearGradient>
-    <linearGradient id="railEdge" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.18" />
-      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.42" />
-      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.22" />
-      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.38" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.18" />
+    <linearGradient id="mqe_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.edgeB}" />
+      <stop offset="50%" stop-color="${p.edgeA}" />
+      <stop offset="100%" stop-color="${p.edgeB}" />
     </linearGradient>
-    <linearGradient id="fadeLeft" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#071022" stop-opacity="1" />
-      <stop offset="100%" stop-color="#071022" stop-opacity="0" />
+    <linearGradient id="mqfl_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.fade}" stop-opacity="1" />
+      <stop offset="100%" stop-color="${p.fade}" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="fadeRight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#071022" stop-opacity="0" />
-      <stop offset="100%" stop-color="#071022" stop-opacity="1" />
+    <linearGradient id="mqfr_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="${p.fade}" stop-opacity="0" />
+      <stop offset="100%" stop-color="${p.fade}" stop-opacity="1" />
     </linearGradient>
     <style>
-      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 500; fill: #e0f2fe; letter-spacing: 0.25px; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: ${p.title}; letter-spacing: 0.2px; }
       @media (prefers-reduced-motion: reduce) { .track { transform: translateX(0) !important; } }
     </style>
   </defs>
-  <g clip-path="url(#railClip)">
-    <rect width="900" height="62" fill="url(#railBg)" />
-    <rect width="900" height="62" fill="url(#railGlass)" />
+  <g clip-path="url(#mq_${mode})">
+    <rect width="640" height="58" fill="url(#mqbg_${mode})" />
+    <rect width="640" height="58" fill="url(#mqg_${mode})" />
     <g class="track">
-      <text x="0" y="36" class="label" xml:space="preserve">${escXml(line)}</text>
-      <text x="${estimatedWidth}" y="36" class="label" xml:space="preserve">${escXml(line)}</text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-${estimatedWidth} 0" dur="34s" repeatCount="indefinite" />
+      <text x="0" y="35" class="label" xml:space="preserve">${escXml(line)}</text>
+      <text x="${estimatedWidth}" y="35" class="label" xml:space="preserve">${escXml(line)}</text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-${estimatedWidth} 0" dur="32s" repeatCount="indefinite" />
     </g>
-    <rect x="0" y="0" width="76" height="62" fill="url(#fadeLeft)" />
-    <rect x="824" y="0" width="76" height="62" fill="url(#fadeRight)" />
+    <rect x="0" y="0" width="56" height="58" fill="url(#mqfl_${mode})" />
+    <rect x="584" y="0" width="56" height="58" fill="url(#mqfr_${mode})" />
   </g>
-  <rect x="1" y="1" width="898" height="60" rx="20" fill="none" stroke="url(#railEdge)" stroke-width="1.25" />
+  <rect x="1" y="1" width="638" height="56" rx="18" fill="none" stroke="url(#mqe_${mode})" stroke-width="1.25" />
 </svg>
 `;
 }
 
-export function renderExperienceSvg(syncedAt = '') {
-  const stamp = syncedAt ? `Synced ${syncedAt}` : 'Auto-synced via GitHub Actions';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-label="Experience, Education, and Certifications">
+export function renderExperienceSvg(syncedAt = '', mode = 'dark') {
+  const p = themePalette(mode);
+  const stamp = syncedAt || formatIst();
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="456" viewBox="0 0 640 456" role="img" aria-label="Experience, Education, and Certifications">
   <defs>
-    <clipPath id="expClip"><rect x="0" y="0" width="900" height="340" rx="24" /></clipPath>
-    <linearGradient id="expBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060c1b" />
-      <stop offset="55%" stop-color="#0c1936" />
-      <stop offset="100%" stop-color="#070e20" />
+    <clipPath id="ec_${mode}"><rect width="640" height="456" rx="26" /></clipPath>
+    <linearGradient id="ebg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="55%" stop-color="${p.bgB}" />
+      <stop offset="100%" stop-color="${p.bgC}" />
     </linearGradient>
-    <radialGradient id="expGlow1" cx="15%" cy="15%" r="55%">
-      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="expGlow2" cx="88%" cy="85%" r="50%">
-      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="panelFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.03" />
+    <linearGradient id="egf_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
     </linearGradient>
-    <linearGradient id="panelEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
-      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.28" />
+    <linearGradient id="ege_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
     </linearGradient>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
     </style>
   </defs>
-  <g clip-path="url(#expClip)">
-    <rect width="900" height="340" fill="url(#expBg)" />
-    <rect width="900" height="340" fill="url(#expGlow1)" />
-    <rect width="900" height="340" fill="url(#expGlow2)" />
-    <rect x="20" y="20" width="548" height="300" rx="20" fill="url(#panelFill)" stroke="url(#panelEdge)" stroke-width="1.15" />
-    <text x="44" y="54" class="sans" font-size="13" font-weight="600" letter-spacing="0.8" fill="#93c5fd">EXPERIENCE</text>
-    <text x="544" y="53" text-anchor="end" class="mono" font-size="10" fill="#64748b">${escXml(stamp)}</text>
-    <text x="44" y="88" class="sans" font-size="18" font-weight="600" fill="#f8fafc">VELoop Rewards</text>
-    <text x="544" y="86" text-anchor="end" class="mono" font-size="11.5" fill="#bae6fd">Nov 2026 – Dec 2026</text>
-    <text x="44" y="108" class="sans" font-size="12.5" font-weight="500" fill="#94a3b8">Full Stack Development Intern · Remote</text>
-    <text x="44" y="131" class="sans" font-size="12.5" fill="#cbd5e1">Built Apple Worm Adventure (55 levels, wallet, daily challenge, admin</text>
-    <text x="44" y="149" class="sans" font-size="12.5" fill="#cbd5e1">analytics) with Next.js, React, TypeScript, Drizzle ORM &amp; Neon PostgreSQL.</text>
-    <text x="44" y="169" class="sans" font-size="12.5" fill="#cbd5e1">Added atomic transactions, HMAC-SHA256 tokens, idempotency &amp; audit logs.</text>
-    <line x1="44" y1="191" x2="544" y2="191" stroke="#ffffff" stroke-opacity="0.1" />
-    <text x="44" y="220" class="sans" font-size="18" font-weight="600" fill="#f8fafc">Softweb</text>
-    <text x="544" y="218" text-anchor="end" class="mono" font-size="11.5" fill="#bae6fd">Mar 2025 – Oct 2026</text>
-    <text x="44" y="240" class="sans" font-size="12.5" font-weight="500" fill="#94a3b8">Full Stack Web Developer · Vapi, Gujarat</text>
-    <text x="44" y="263" class="sans" font-size="12.5" fill="#cbd5e1">Shipped 36+ production websites across manufacturing, logistics &amp; retail.</text>
-    <text x="44" y="281" class="sans" font-size="12.5" fill="#cbd5e1">Standardized Docker &amp; CI/CD pipelines across dev, staging &amp; prod.</text>
-    <text x="44" y="299" class="sans" font-size="12.5" fill="#cbd5e1">Led Technical SEO, GEO, AEO &amp; Google Business Profile optimization.</text>
-    <rect x="588" y="20" width="292" height="300" rx="20" fill="url(#panelFill)" stroke="url(#panelEdge)" stroke-width="1.15" />
-    <text x="612" y="54" class="sans" font-size="13" font-weight="600" letter-spacing="0.8" fill="#93c5fd">EDUCATION</text>
-    <text x="612" y="88" class="sans" font-size="17" font-weight="600" fill="#f8fafc">BCA · Computer Applications</text>
-    <text x="612" y="110" class="sans" font-size="12.5" fill="#cbd5e1">Veer Narmad South Gujarat University</text>
-    <text x="612" y="129" class="mono" font-size="11.5" fill="#bae6fd">Vapi, Gujarat · Mar 2024</text>
-    <line x1="612" y1="158" x2="856" y2="158" stroke="#ffffff" stroke-opacity="0.1" />
-    <text x="612" y="188" class="sans" font-size="13" font-weight="600" letter-spacing="0.8" fill="#93c5fd">CERTIFICATIONS</text>
-    <text x="612" y="220" class="sans" font-size="14" font-weight="600" fill="#f8fafc">Graphic Design Certification</text>
-    <text x="612" y="239" class="sans" font-size="12" fill="#94a3b8">VNSGU · Apr 2024</text>
-    <text x="612" y="274" class="sans" font-size="14" font-weight="600" fill="#f8fafc">Digital Marketing &amp; Gen AI</text>
-    <text x="612" y="293" class="sans" font-size="12" fill="#94a3b8">Skill Nation</text>
+  <g clip-path="url(#ec_${mode})">
+    <rect width="640" height="456" fill="url(#ebg_${mode})" />
+
+    <!-- Top Card: Experience -->
+    <rect x="18" y="18" width="604" height="270" rx="22" fill="url(#egf_${mode})" stroke="url(#ege_${mode})" stroke-width="1.2" />
+    <text x="42" y="52" class="sans" font-size="13.5" font-weight="700" letter-spacing="0.8" fill="${p.accent}">EXPERIENCE</text>
+    <text x="598" y="52" text-anchor="end" class="mono" font-size="11.5" fill="${p.muted}">${escXml(stamp)}</text>
+
+    <text x="42" y="88" class="sans" font-size="22" font-weight="700" fill="${p.title}">VELoop Rewards</text>
+    <text x="598" y="86" text-anchor="end" class="mono" font-size="12.5" fill="${p.accent}">Nov – Dec 2026</text>
+    <text x="42" y="110" class="sans" font-size="14" font-weight="500" fill="${p.muted}">Full Stack Development Intern · Remote</text>
+    <text x="42" y="135" class="sans" font-size="14.5" fill="${p.text}">Built 55-level Apple Worm Adventure with Next.js, Drizzle ORM &amp; Neon PG.</text>
+    <text x="42" y="156" class="sans" font-size="14.5" fill="${p.text}">Secured rewards with HMAC-SHA256 tokens, idempotency &amp; audit logs.</text>
+
+    <line x1="42" y1="176" x2="598" y2="176" stroke="${p.divider}" />
+
+    <text x="42" y="208" class="sans" font-size="22" font-weight="700" fill="${p.title}">Softweb</text>
+    <text x="598" y="206" text-anchor="end" class="mono" font-size="12.5" fill="${p.accent}">Mar 2025 – Oct 2026</text>
+    <text x="42" y="230" class="sans" font-size="14" font-weight="500" fill="${p.muted}">Full Stack Web Developer · Vapi, Gujarat</text>
+    <text x="42" y="255" class="sans" font-size="14.5" fill="${p.text}">Shipped 36+ production websites with Docker, CI/CD &amp; SEO / GEO / AEO.</text>
+
+    <!-- Bottom Card: Education & Certifications -->
+    <rect x="18" y="304" width="604" height="134" rx="22" fill="url(#egf_${mode})" stroke="url(#ege_${mode})" stroke-width="1.2" />
+    <text x="42" y="338" class="sans" font-size="13.5" font-weight="700" letter-spacing="0.8" fill="${p.accent}">EDUCATION &amp; CERTIFICATIONS</text>
+    <text x="42" y="370" class="sans" font-size="18" font-weight="700" fill="${p.title}">BCA — Veer Narmad South Gujarat University</text>
+    <text x="598" y="369" text-anchor="end" class="mono" font-size="12.5" fill="${p.accent}">Mar 2024</text>
+    <text x="42" y="400" class="sans" font-size="14.5" fill="${p.text}">Graphic Design Certification (VNSGU, Apr 2024)</text>
+    <text x="42" y="421" class="sans" font-size="14.5" fill="${p.text}">Digital Marketing &amp; Generative AI Certification (Skill Nation)</text>
   </g>
 </svg>
 `;
 }
 
-export function renderTopProjectsSvg(topRepos = []) {
-  const glowIds = ['g1', 'g2', 'g3'];
-  const accentColors = ['#7dd3fc', '#a5b4fc', '#93c5fd'];
+export function renderTopProjectCardSvg(repo, index = 0, mode = 'dark') {
+  const p = themePalette(mode);
+  const accent = index === 1 ? p.accent2 : p.accent;
+  const descLines = wrapLines(repo?.description || 'Open-source repository on GitHub.', 32, 3);
+  const descSvg = descLines
+    .map(
+      (line, lIdx) =>
+        `<text x="24" y="${116 + lIdx * 20}" class="sans" font-size="14.5" fill="${p.text}">${escXml(line)}</text>`,
+    )
+    .join('\n    ');
+  const lang = escXml(repo?.language || 'Code');
+  const stats = `★ ${repo?.stargazers_count ?? 0}  ·  ⑂ ${repo?.forks_count ?? 0}  ·  ${relativeDate(repo?.pushed_at)}`;
 
-  const cards = topRepos
-    .slice(0, 3)
-    .map((repo, idx) => {
-      const x = 18 + idx * 293;
-      const descLines = wrapLines(repo.description || 'Open-source repository on GitHub.', 33, 3);
-      const descSvg = descLines
-        .map(
-          (line, lIdx) =>
-            `      <text x="22" y="${116 + lIdx * 18}" class="sans" font-size="12" fill="#cbd5e1">${escXml(line)}</text>`,
-        )
-        .join('\n');
-      const lang = escXml(repo.language || 'Code');
-      const statsLine = escXml(
-        `${lang} · ★ ${repo.stargazers_count ?? 0} · ⑂ ${repo.forks_count ?? 0} · ${relativeDate(repo.pushed_at)}`,
-      );
-
-      return `    <g transform="translate(${x}, 20)">
-      <rect width="278" height="220" rx="20" fill="url(#${glowIds[idx % 3]})" />
-      <rect width="278" height="220" rx="20" fill="url(#cardGlass)" stroke="url(#cardStroke)" stroke-width="1.2" />
-      <text x="22" y="38" class="mono" font-size="10.5" fill="${accentColors[idx % 3]}">0${idx + 1} · TOP STARRED</text>
-      <text x="22" y="70" class="sans" font-size="19" font-weight="700" fill="#ffffff">${escXml(truncate(repo.name, 20))}</text>
-      <text x="22" y="90" class="mono" font-size="11" fill="#bae6fd">${escXml(relativeDate(repo.pushed_at))}</text>
-${descSvg}
-      <line x1="22" y1="178" x2="256" y2="178" stroke="#ffffff" stroke-opacity="0.12" />
-      <text x="22" y="199" class="mono" font-size="10.5" fill="${accentColors[idx % 3]}">${statsLine}</text>
-    </g>`;
-    })
-    .join('\n');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Dynamic top projects showcase">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="380" height="226" viewBox="0 0 380 226" role="img" aria-label="${escXml(repo?.name || 'Project')}">
   <defs>
-    <clipPath id="tpClip"><rect x="0" y="0" width="900" height="260" rx="24" /></clipPath>
-    <linearGradient id="tpBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050a16" />
-      <stop offset="100%" stop-color="#09152e" />
+    <clipPath id="tpc_${index}_${mode}"><rect width="380" height="226" rx="22" /></clipPath>
+    <linearGradient id="tpbg_${index}_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgB}" />
     </linearGradient>
-    <radialGradient id="g1" cx="20%" cy="10%" r="70%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    <radialGradient id="tpg_${index}_${mode}" cx="18%" cy="8%" r="72%">
+      <stop offset="0%" stop-color="${accent}" stop-opacity="${p.isDark ? '0.28' : '0.20'}" />
+      <stop offset="100%" stop-color="${accent}" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="g2" cx="20%" cy="10%" r="70%">
-      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.36" />
-      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="g3" cx="20%" cy="10%" r="70%">
-      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="cardGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03" />
-    </linearGradient>
-    <linearGradient id="cardStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.48" />
-      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.32" />
-    </linearGradient>
-    <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
-    </style>
-  </defs>
-  <g clip-path="url(#tpClip)">
-    <rect width="900" height="260" fill="url(#tpBg)" />
-${cards}
-  </g>
-</svg>
-`;
-}
-
-export function renderRecentReposSvg(recentRepos = []) {
-  const positions = [
-    { x: 18, y: 18 },
-    { x: 458, y: 18 },
-    { x: 18, y: 140 },
-    { x: 458, y: 140 },
-  ];
-
-  const cards = recentRepos
-    .slice(0, 4)
-    .map((repo, idx) => {
-      const pos = positions[idx];
-      const name = escXml(truncate(repo.name, 24));
-      const lang = escXml(repo.language || 'Code');
-      const commit = repo.latestCommit;
-      const commitMsg = escXml(
-        truncate(commit?.message || repo.description || 'Latest push synced from GitHub.', 52),
-      );
-      const changedFiles = commit?.topFiles?.length
-        ? truncate(
-            commit.filesChanged > commit.topFiles.length
-              ? `${commit.topFiles.join(', ')} +${commit.filesChanged - commit.topFiles.length} more`
-              : commit.topFiles.join(', '),
-            44,
-          )
-        : 'repository files';
-      const diffStats = commit
-        ? `+${commit.additions} / -${commit.deletions} · ${commit.sha} · ${relativeDate(commit.date || repo.pushed_at)}`
-        : `pushed ${relativeDate(repo.pushed_at)}`;
-
-      return `    <g transform="translate(${pos.x}, ${pos.y})">
-      <rect width="424" height="108" rx="16" fill="url(#rrCard)" stroke="url(#rrEdge)" stroke-width="1.15" />
-      <text x="20" y="30" class="sans" font-size="15.5" font-weight="600" fill="#ffffff">${name}</text>
-      <text x="404" y="29" text-anchor="end" class="mono" font-size="11" fill="#7dd3fc">${lang}</text>
-      <text x="20" y="54" class="sans" font-size="12" fill="#e2e8f0">${commitMsg}</text>
-      <text x="20" y="76" class="mono" font-size="10.5" fill="#93c5fd">${escXml(changedFiles)}</text>
-      <text x="20" y="94" class="mono" font-size="10.5" fill="#94a3b8">${escXml(diffStats)}</text>
-    </g>`;
-    })
-    .join('\n');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="266" viewBox="0 0 900 266" role="img" aria-label="Recently updated code and commits">
-  <defs>
-    <clipPath id="rrClip"><rect x="0" y="0" width="900" height="266" rx="24" /></clipPath>
-    <linearGradient id="rrBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050a16" />
-      <stop offset="100%" stop-color="#0b1732" />
-    </linearGradient>
-    <linearGradient id="rrCard" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.03" />
-    </linearGradient>
-    <linearGradient id="rrEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
-      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.28" />
-    </linearGradient>
-    <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
-    </style>
-  </defs>
-  <g clip-path="url(#rrClip)">
-    <rect width="900" height="266" fill="url(#rrBg)" />
-${cards}
-  </g>
-</svg>
-`;
-}
-
-export function renderStatsSvg({
-  publicRepos = 0,
-  totalStars = 0,
-  contributionsTotal = 0,
-  currentStreak = 0,
-}) {
-  const cells = [
-    { label: 'Public Repos', value: String(publicRepos), color: '#ffffff' },
-    { label: 'Stars Earned', value: String(totalStars), color: '#e0f2fe' },
-    { label: 'Contributions (1y)', value: String(contributionsTotal), color: '#bae6fd' },
-    { label: 'Current Streak', value: `${currentStreak}d`, color: '#7dd3fc' },
-  ];
-
-  const textNodes = cells
-    .map((cell, idx) => {
-      const cx = idx * 218 + 109;
-      return `      <text x="${cx}" y="40" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">${escXml(cell.label)}</text>
-      <text x="${cx}" y="76" text-anchor="middle" class="mono" font-size="30" font-weight="600" fill="${cell.color}">${escXml(cell.value)}</text>`;
-    })
-    .join('\n');
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img" aria-label="Dynamic developer metrics summary">
-  <defs>
-    <clipPath id="stClip"><rect x="0" y="0" width="900" height="128" rx="24" /></clipPath>
-    <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060c1b" />
-      <stop offset="50%" stop-color="#0d1c3b" />
-      <stop offset="100%" stop-color="#060c1b" />
-    </linearGradient>
-    <linearGradient id="stGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.04" />
-    </linearGradient>
-    <linearGradient id="stEdge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.46" />
-      <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.3" />
+    <linearGradient id="tpe_${index}_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
     </linearGradient>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     </style>
   </defs>
-  <g clip-path="url(#stClip)">
-    <rect width="900" height="128" fill="url(#stBg)" />
-    <rect x="14" y="14" width="872" height="100" rx="20" fill="url(#stGlass)" stroke="url(#stEdge)" stroke-width="1.2" />
-    <g transform="translate(14, 14)">
-      <line x1="218" y1="22" x2="218" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
-      <line x1="436" y1="22" x2="436" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
-      <line x1="654" y1="22" x2="654" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
-${textNodes}
+  <g clip-path="url(#tpc_${index}_${mode})">
+    <rect width="380" height="226" fill="url(#tpbg_${index}_${mode})" />
+    <rect width="380" height="226" fill="url(#tpg_${index}_${mode})" />
+    <rect x="1" y="1" width="378" height="224" rx="21" fill="none" stroke="url(#tpe_${index}_${mode})" stroke-width="1.3" />
+    <text x="24" y="38" class="mono" font-size="12.5" font-weight="600" fill="${accent}">0${index + 1} · ${lang}</text>
+    <text x="356" y="38" text-anchor="end" class="sans" font-size="12.5" font-weight="600" fill="${p.muted}">Open →</text>
+    <text x="24" y="76" class="sans" font-size="25" font-weight="700" letter-spacing="-0.4" fill="${p.title}">${escXml(truncate(repo?.name || 'Repository', 19))}</text>
+    ${descSvg}
+    <line x1="24" y1="180" x2="356" y2="180" stroke="${p.divider}" />
+    <text x="24" y="205" class="mono" font-size="13" font-weight="500" fill="${accent}">${escXml(stats)}</text>
+  </g>
+</svg>
+`;
+}
+
+export function renderRecentCardSvg(repo, index = 0, mode = 'dark') {
+  const p = themePalette(mode);
+  const c = repo?.latestCommit;
+  const lang = escXml(repo?.language || 'Code');
+  const msgLines = wrapLines(
+    c?.message || repo?.description || 'Latest push synced from GitHub.',
+    35,
+    2,
+  );
+  const msgSvg = msgLines
+    .map(
+      (line, i) =>
+        `<text x="24" y="${84 + i * 21}" class="sans" font-size="15" font-weight="500" fill="${p.text}">${escXml(line)}</text>`,
+    )
+    .join('\n    ');
+  const filesLabel = c?.topFiles?.length
+    ? truncate(
+        c.filesChanged > c.topFiles.length
+          ? `${c.topFiles.join(', ')} +${c.filesChanged - c.topFiles.length} more`
+          : c.topFiles.join(', '),
+        38,
+      )
+    : 'Repository files updated';
+  const hasDiff = c && (c.additions > 0 || c.deletions > 0 || c.filesChanged > 0);
+  const diffText = c
+    ? hasDiff
+      ? `+${c.additions} / -${c.deletions}  ·  ${c.sha}  ·  ${relativeDate(c.date || repo?.pushed_at)}`
+      : `commit ${c.sha}  ·  ${relativeDate(c.date || repo?.pushed_at)}`
+    : `pushed ${relativeDate(repo?.pushed_at)}`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="196" viewBox="0 0 400 196" role="img" aria-label="Recent commit on ${escXml(repo?.name || 'repo')}">
+  <defs>
+    <clipPath id="rc_${index}_${mode}"><rect width="400" height="196" rx="22" /></clipPath>
+    <linearGradient id="rcbg_${index}_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgB}" />
+    </linearGradient>
+    <linearGradient id="rcg_${index}_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
+    </linearGradient>
+    <linearGradient id="rce_${index}_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#rc_${index}_${mode})">
+    <rect width="400" height="196" fill="url(#rcbg_${index}_${mode})" />
+    <rect x="1" y="1" width="398" height="194" rx="21" fill="url(#rcg_${index}_${mode})" stroke="url(#rce_${index}_${mode})" stroke-width="1.25" />
+    <text x="24" y="42" class="sans" font-size="21" font-weight="700" fill="${p.title}">${escXml(truncate(repo?.name || 'repo', 20))}</text>
+    <text x="376" y="41" text-anchor="end" class="mono" font-size="12.5" font-weight="600" fill="${p.accent}">${lang}</text>
+    ${msgSvg}
+    <text x="24" y="138" class="mono" font-size="12.5" fill="${p.accent}">${escXml(filesLabel)}</text>
+    <line x1="24" y1="154" x2="376" y2="154" stroke="${p.divider}" />
+    <text x="24" y="176" class="mono" font-size="12.5" fill="${p.muted}">${escXml(diffText)}</text>
+  </g>
+</svg>
+`;
+}
+
+export function renderStatsSvg(
+  {
+    publicRepos = 0,
+    totalStars = 0,
+    contributionsTotal = 0,
+    currentStreak = 0,
+  },
+  mode = 'dark',
+) {
+  const p = themePalette(mode);
+  const cells = [
+    { label: 'Public Repos', value: String(publicRepos), color: p.title, x: 160, y: 78 },
+    { label: 'Stars Earned', value: String(totalStars), color: p.accent, x: 480, y: 78 },
+    { label: 'Contributions (1y)', value: String(contributionsTotal), color: p.accent2, x: 160, y: 186 },
+    { label: 'Current Streak', value: `${currentStreak}d`, color: p.title, x: 480, y: 186 },
+  ];
+
+  const nodes = cells
+    .map(
+      (c) => `    <text x="${c.x}" y="${c.y - 24}" text-anchor="middle" class="sans" font-size="15" font-weight="500" fill="${p.muted}">${escXml(c.label)}</text>
+    <text x="${c.x}" y="${c.y + 20}" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="${c.color}">${escXml(c.value)}</text>`,
+    )
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-label="Dynamic developer metrics summary">
+  <defs>
+    <clipPath id="stc_${mode}"><rect width="640" height="236" rx="26" /></clipPath>
+    <linearGradient id="stbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="50%" stop-color="${p.bgB}" />
+      <stop offset="100%" stop-color="${p.bgC}" />
+    </linearGradient>
+    <linearGradient id="stg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
+    </linearGradient>
+    <linearGradient id="ste_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#stc_${mode})">
+    <rect width="640" height="236" fill="url(#stbg_${mode})" />
+    <rect x="16" y="16" width="608" height="204" rx="22" fill="url(#stg_${mode})" stroke="url(#ste_${mode})" stroke-width="1.3" />
+    <line x1="320" y1="36" x2="320" y2="200" stroke="${p.divider}" />
+    <line x1="42" y1="118" x2="598" y2="118" stroke="${p.divider}" />
+${nodes}
+  </g>
+</svg>
+`;
+}
+
+export function renderLanguagesSvg(languages = [], mode = 'dark') {
+  const p = themePalette(mode);
+  const safe = languages.length > 0 ? languages.slice(0, 6) : [{ name: 'TypeScript', percent: 100, color: '#3b82f6' }];
+
+  const barX = 40;
+  const barW = 560;
+  let curX = barX;
+  const segments = safe
+    .map((lang) => {
+      const w = Math.max(4, (lang.percent / 100) * barW);
+      const seg = `<rect x="${curX.toFixed(1)}" y="74" width="${w.toFixed(1)}" height="18" fill="${lang.color}" />`;
+      curX += w;
+      return seg;
+    })
+    .join('\n      ');
+
+  const legend = safe
+    .map((lang, idx) => {
+      const col = idx % 2;
+      const row = Math.floor(idx / 2);
+      const x = 40 + col * 290;
+      const y = 132 + row * 34;
+      return `    <circle cx="${x + 7}" cy="${y - 5}" r="6" fill="${lang.color}" />
+    <text x="${x + 22}" y="${y}" class="sans" font-size="16" font-weight="600" fill="${p.title}">${escXml(lang.name)}</text>
+    <text x="${x + 266}" y="${y}" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="${p.muted}">${lang.percent.toFixed(1)}%</text>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" role="img" aria-label="Language breakdown across all repositories">
+  <defs>
+    <clipPath id="lgc_${mode}"><rect width="640" height="232" rx="26" /></clipPath>
+    <clipPath id="lgbar_${mode}"><rect x="${barX}" y="74" width="${barW}" height="18" rx="9" /></clipPath>
+    <linearGradient id="lgbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgB}" />
+    </linearGradient>
+    <linearGradient id="lgg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
+    </linearGradient>
+    <linearGradient id="lge_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#lgc_${mode})">
+    <rect width="640" height="232" fill="url(#lgbg_${mode})" />
+    <rect x="16" y="16" width="608" height="200" rx="22" fill="url(#lgg_${mode})" stroke="url(#lge_${mode})" stroke-width="1.3" />
+    <text x="40" y="54" class="sans" font-size="14" font-weight="700" letter-spacing="0.8" fill="${p.accent}">LANGUAGE BREAKDOWN</text>
+    <text x="600" y="54" text-anchor="end" class="mono" font-size="12.5" fill="${p.muted}">All public repos</text>
+    <g clip-path="url(#lgbar_${mode})">
+      <rect x="${barX}" y="74" width="${barW}" height="18" fill="${p.divider}" />
+      ${segments}
     </g>
+${legend}
+  </g>
+</svg>
+`;
+}
+
+export function renderActivitySvg(days = [], milestones = {}, mode = 'dark') {
+  const p = themePalette(mode);
+  const recent = days.slice(-90);
+  const values = recent.length > 0 ? recent.map((d) => Number(d.count || 0)) : Array(30).fill(0);
+  const maxVal = Math.max(1, ...values);
+  const chartX = 36;
+  const chartY = 66;
+  const chartW = 568;
+  const chartH = 92;
+
+  const points = values.map((val, idx) => {
+    const x = chartX + (idx / Math.max(1, values.length - 1)) * chartW;
+    const y = chartY + chartH - (val / maxVal) * chartH;
+    return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+  });
+  const linePath = points.map((pt, i) => `${i === 0 ? 'M' : 'L'}${pt[0]},${pt[1]}`).join(' ');
+  const areaPath = `${linePath} L${chartX + chartW},${chartY + chartH} L${chartX},${chartY + chartH} Z`;
+  const lastPt = points[points.length - 1] || [chartX + chartW, chartY + chartH];
+
+  const items = [
+    { label: '90-Day Total', value: String(milestones.total90 ?? values.reduce((a, b) => a + b, 0)) },
+    { label: 'Longest Streak', value: `${milestones.longestStreak ?? 0}d` },
+    { label: 'Best Day', value: milestones.bestDay || '—' },
+    { label: 'Busiest Month', value: milestones.busiestMonth || '—' },
+  ];
+
+  const milestoneNodes = items
+    .map((item, idx) => {
+      const cx = 80 + idx * 160;
+      return `    <text x="${cx}" y="200" text-anchor="middle" class="sans" font-size="12" fill="${p.muted}">${escXml(item.label)}</text>
+    <text x="${cx}" y="222" text-anchor="middle" class="mono" font-size="17" font-weight="700" fill="${p.title}">${escXml(item.value)}</text>`;
+    })
+    .join('\n');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="252" viewBox="0 0 640 252" role="img" aria-label="90-day coding activity sparkline and milestones">
+  <defs>
+    <clipPath id="acc_${mode}"><rect width="640" height="252" rx="26" /></clipPath>
+    <linearGradient id="acbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgB}" />
+    </linearGradient>
+    <linearGradient id="acg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
+    </linearGradient>
+    <linearGradient id="ace_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="55%" stop-color="${p.edgeB}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
+    </linearGradient>
+    <linearGradient id="acfill_${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="${p.accent}" stop-opacity="${p.isDark ? '0.45' : '0.32'}" />
+      <stop offset="100%" stop-color="${p.accent}" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#acc_${mode})">
+    <rect width="640" height="252" fill="url(#acbg_${mode})" />
+    <rect x="16" y="16" width="608" height="220" rx="22" fill="url(#acg_${mode})" stroke="url(#ace_${mode})" stroke-width="1.3" />
+    <text x="36" y="48" class="sans" font-size="14" font-weight="700" letter-spacing="0.8" fill="${p.accent}">90-DAY ACTIVITY</text>
+    <text x="604" y="48" text-anchor="end" class="mono" font-size="12.5" fill="${p.muted}">Peak ${maxVal}/day</text>
+    <line x1="${chartX}" y1="${chartY + chartH}" x2="${chartX + chartW}" y2="${chartY + chartH}" stroke="${p.divider}" />
+    <path d="${areaPath}" fill="url(#acfill_${mode})" />
+    <path d="${linePath}" fill="none" stroke="${p.accent}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" />
+    <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="4.5" fill="${p.title}" stroke="${p.accent}" stroke-width="2" />
+    <line x1="36" y1="178" x2="604" y2="178" stroke="${p.divider}" />
+${milestoneNodes}
   </g>
 </svg>
 `;
 }
 
 export function renderSnakeSvg(days = [], total = 0, longestStreak = 0, mode = 'dark') {
-  const isDark = mode === 'dark';
-  const palette = isDark
+  const p = themePalette(mode);
+  const gridPalette = p.isDark
     ? ['#142038', '#1d4ed8', '#2563eb', '#60a5fa', '#e0f2fe']
     : ['#dbeafe', '#93c5fd', '#60a5fa', '#2563eb', '#1e3a8a'];
-  const bgStart = isDark ? '#050914' : '#f0f6ff';
-  const bgEnd = isDark ? '#0b1732' : '#e2eeff';
-  const frameFill = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.75)';
-  const frameStroke = isDark ? 'rgba(186,230,253,0.28)' : 'rgba(59,130,246,0.3)';
-  const labelColor = isDark ? '#94a3b8' : '#475569';
-  const snakeHead = isDark ? '#ffffff' : '#0f172a';
-  const snakeTail = isDark ? ['#bae6fd', '#7dd3fc', '#60a5fa'] : ['#3b82f6', '#60a5fa', '#93c5fd'];
+  const snakeHead = p.isDark ? '#ffffff' : '#0f172a';
+  const snakeTail = p.isDark ? ['#bae6fd', '#7dd3fc', '#60a5fa'] : ['#3b82f6', '#60a5fa', '#93c5fd'];
 
-  // Ensure exactly 52 weeks x 7 days
-  const padded = days.slice(-364);
-  while (padded.length < 364) {
-    padded.unshift({ count: 0, level: 0 });
-  }
+  // Use last 36 weeks (252 days) so squares are BIG & legible on mobile phones!
+  const weeks = 36;
+  const need = weeks * 7;
+  const padded = days.slice(-need);
+  while (padded.length < need) padded.unshift({ count: 0, level: 0 });
 
-  const cell = 12;
+  const cell = 12.5;
   const gap = 3.5;
   const pitch = cell + gap;
-  const gridWidth = 52 * pitch - gap;
-  const offsetX = Math.round((900 - gridWidth) / 2);
+  const gridWidth = weeks * pitch - gap;
+  const offsetX = Math.round((640 - gridWidth) / 2);
   const offsetY = 28;
 
   const rects = [];
-  for (let w = 0; w < 52; w += 1) {
+  for (let w = 0; w < weeks; w += 1) {
     for (let d = 0; d < 7; d += 1) {
       const item = padded[w * 7 + d];
       const lvl = Math.min(4, Math.max(0, Number(item?.level ?? 0)));
-      const x = (w * pitch).toFixed(1);
-      const y = (d * pitch).toFixed(1);
-      rects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.6" fill="${palette[lvl]}" />`);
+      rects.push(
+        `<rect x="${(w * pitch).toFixed(1)}" y="${(d * pitch).toFixed(1)}" width="${cell}" height="${cell}" rx="2.8" fill="${gridPalette[lvl]}" />`,
+      );
     }
   }
 
-  const maxWalkX = (51 * pitch).toFixed(1);
+  const maxWalkX = ((weeks - 1) * pitch).toFixed(1);
   const walkPath = `0,0; ${maxWalkX},0; ${maxWalkX},${(2 * pitch).toFixed(1)}; 0,${(2 * pitch).toFixed(1)}; 0,${(4 * pitch).toFixed(1)}; ${maxWalkX},${(4 * pitch).toFixed(1)}; ${maxWalkX},${(6 * pitch).toFixed(1)}; 0,${(6 * pitch).toFixed(1)}; 0,0`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="176" viewBox="0 0 900 176" role="img" aria-label="Live GitHub contribution snake (${mode} mode)">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="178" viewBox="0 0 640 178" role="img" aria-label="GitHub contribution snake (${mode} mode)">
   <defs>
-    <clipPath id="snk_${mode}"><rect x="0" y="0" width="900" height="176" rx="22" /></clipPath>
-    <linearGradient id="snkBg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${bgStart}" />
-      <stop offset="100%" stop-color="${bgEnd}" />
+    <clipPath id="snk_${mode}"><rect width="640" height="178" rx="24" /></clipPath>
+    <linearGradient id="snkbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgB}" />
+    </linearGradient>
+    <linearGradient id="snkg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.glassA}" />
+      <stop offset="100%" stop-color="${p.glassB}" />
+    </linearGradient>
+    <linearGradient id="snke_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${p.edgeA}" />
+      <stop offset="100%" stop-color="${p.edgeC}" />
     </linearGradient>
     <filter id="glow_${mode}" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="2.4" result="b" />
@@ -649,26 +786,26 @@ export function renderSnakeSvg(days = [], total = 0, longestStreak = 0, mode = '
     </style>
   </defs>
   <g clip-path="url(#snk_${mode})">
-    <rect width="900" height="176" fill="url(#snkBg_${mode})" />
-    <rect x="14" y="14" width="872" height="148" rx="18" fill="${frameFill}" stroke="${frameStroke}" stroke-width="1.1" />
+    <rect width="640" height="178" fill="url(#snkbg_${mode})" />
+    <rect x="14" y="14" width="612" height="150" rx="18" fill="url(#snkg_${mode})" stroke="url(#snke_${mode})" stroke-width="1.2" />
     <g transform="translate(${offsetX}, ${offsetY})">
       ${rects.join('\n      ')}
-      <g ${isDark ? `filter="url(#glow_${mode})"` : ''}>
+      <g ${p.isDark ? `filter="url(#glow_${mode})"` : ''}>
         <rect width="${cell}" height="${cell}" rx="3" fill="${snakeTail[2]}" opacity="0.38">
-          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="18s" repeatCount="indefinite" begin="0.45s" />
+          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="16s" repeatCount="indefinite" begin="0.45s" />
         </rect>
         <rect width="${cell}" height="${cell}" rx="3" fill="${snakeTail[1]}" opacity="0.62">
-          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="18s" repeatCount="indefinite" begin="0.30s" />
+          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="16s" repeatCount="indefinite" begin="0.30s" />
         </rect>
         <rect width="${cell}" height="${cell}" rx="3" fill="${snakeTail[0]}" opacity="0.86">
-          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="18s" repeatCount="indefinite" begin="0.15s" />
+          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="16s" repeatCount="indefinite" begin="0.15s" />
         </rect>
         <rect width="${cell}" height="${cell}" rx="3" fill="${snakeHead}">
-          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="18s" repeatCount="indefinite" begin="0s" />
+          <animateTransform attributeName="transform" type="translate" values="${walkPath}" dur="16s" repeatCount="indefinite" begin="0s" />
         </rect>
       </g>
     </g>
-    <text x="450" y="152" text-anchor="middle" class="mono" font-size="10.5" fill="${labelColor}">${escXml(`${total} contributions in the last year  ·  Longest streak ${longestStreak} days`)}</text>
+    <text x="320" y="156" text-anchor="middle" class="mono" font-size="12.5" fill="${p.muted}">${escXml(`${total} contributions (1y)  ·  Longest streak ${longestStreak} days`)}</text>
   </g>
 </svg>
 `;

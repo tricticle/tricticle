@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="226" viewBox="0 0 380 226" role="img" aria-label="wallipy">
+  <defs>
+    <clipPath id="tpc_0_light"><rect width="380" height="226" rx="22" /></clipPath>
+    <linearGradient id="tpbg_0_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f7ff" />
+      <stop offset="100%" stop-color="#e3efff" />
+    </linearGradient>
+    <radialGradient id="tpg_0_light" cx="18%" cy="8%" r="72%">
+      <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="tpe_0_light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.95)" />
+      <stop offset="55%" stop-color="rgba(59,130,246,0.22)" />
+      <stop offset="100%" stop-color="rgba(99,102,241,0.24)" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <g clip-path="url(#tpc_0_light)">
+    <rect width="380" height="226" fill="url(#tpbg_0_light)" />
+    <rect width="380" height="226" fill="url(#tpg_0_light)" />
+    <rect x="1" y="1" width="378" height="224" rx="21" fill="none" stroke="url(#tpe_0_light)" stroke-width="1.3" />
+    <text x="24" y="38" class="mono" font-size="12.5" font-weight="600" fill="#1d4ed8">01 · JavaScript</text>
+    <text x="356" y="38" text-anchor="end" class="sans" font-size="12.5" font-weight="600" fill="#475569">Open →</text>
+    <text x="24" y="76" class="sans" font-size="25" font-weight="700" letter-spacing="-0.4" fill="#0f172a">wallipy</text>
+    <text x="24" y="116" class="sans" font-size="14.5" fill="#1e293b">discover wallpaper using reddit</text>
+    <text x="24" y="136" class="sans" font-size="14.5" fill="#1e293b">api</text>
+    <line x1="24" y1="180" x2="356" y2="180" stroke="rgba(15,23,42,0.1)" />
+    <text x="24" y="205" class="mono" font-size="13" font-weight="500" fill="#1d4ed8">★ 6  ·  ⑂ 0  ·  4mo ago</text>
+  </g>
+</svg>

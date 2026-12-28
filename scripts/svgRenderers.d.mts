@@ -1,3 +1,5 @@
+export type ThemeMode = 'dark' | 'light';
+
 export interface SvgCommit {
   sha: string;
   message: string;
@@ -30,34 +32,76 @@ export interface ContributionDay {
   level: number;
 }
 
+export interface LanguageItem {
+  name: string;
+  bytes?: number;
+  percent: number;
+  color: string;
+}
+
+export interface ActivityMilestones {
+  total90?: number;
+  longestStreak?: number;
+  bestDay?: string;
+  busiestMonth?: string;
+}
+
+export const LANGUAGE_COLORS: Record<string, string>;
 export function escXml(str?: string): string;
 export function truncate(str?: string, max?: number): string;
+export function formatIst(date?: Date): string;
 export function relativeDate(iso?: string | null): string;
-export function buildDynamicMarqueeTerms(repos?: SvgRepo[]): string[];
-export function renderHeroSvg(params: {
-  name?: string;
-  handle?: string;
-  location?: string;
-  publicRepos?: number;
-  totalStars?: number;
-  contributionsTotal?: number;
-  topLanguage?: string;
-  latestRepo?: SvgRepo | null;
-}): string;
-export function renderMarqueeSvg(terms?: string[]): string;
-export function renderExperienceSvg(syncedAt?: string): string;
-export function renderTopProjectsSvg(topRepos?: SvgRepo[]): string;
-export function renderRecentReposSvg(recentRepos?: SvgRepo[]): string;
-export function renderStatsSvg(params: {
-  publicRepos?: number;
-  totalStars?: number;
-  contributionsTotal?: number;
-  currentStreak?: number;
-}): string;
+export function buildDynamicMarqueeTerms(
+  repos?: SvgRepo[],
+  languageBreakdown?: LanguageItem[],
+): string[];
+export function renderHeroSvg(
+  params: {
+    name?: string;
+    handle?: string;
+    location?: string;
+    publicRepos?: number;
+    totalStars?: number;
+    contributionsTotal?: number;
+    topLanguage?: string;
+    latestRepo?: SvgRepo | null;
+  },
+  mode?: ThemeMode,
+): string;
+export function renderMarqueeSvg(terms?: string[], mode?: ThemeMode): string;
+export function renderExperienceSvg(syncedAt?: string, mode?: ThemeMode): string;
+export function renderTopProjectCardSvg(
+  repo: SvgRepo,
+  index?: number,
+  mode?: ThemeMode,
+): string;
+export function renderRecentCardSvg(
+  repo: SvgRepo,
+  index?: number,
+  mode?: ThemeMode,
+): string;
+export function renderStatsSvg(
+  params: {
+    publicRepos?: number;
+    totalStars?: number;
+    contributionsTotal?: number;
+    currentStreak?: number;
+  },
+  mode?: ThemeMode,
+): string;
+export function renderLanguagesSvg(
+  languages?: LanguageItem[],
+  mode?: ThemeMode,
+): string;
+export function renderActivitySvg(
+  days?: ContributionDay[],
+  milestones?: ActivityMilestones,
+  mode?: ThemeMode,
+): string;
 export function renderSnakeSvg(
   days?: ContributionDay[],
   total?: number,
   longestStreak?: number,
-  mode?: 'dark' | 'light',
+  mode?: ThemeMode,
 ): string;
 export function svgToDataUri(svg: string): string;

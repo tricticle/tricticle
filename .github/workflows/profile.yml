@@ -34,7 +34,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Regenerate all 8 Liquid Glass SVGs and README.md
+      - name: Regenerate all 28 dual-theme Liquid Glass SVGs and README.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: tricticle
