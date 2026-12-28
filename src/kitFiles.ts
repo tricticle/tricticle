@@ -17,6 +17,7 @@ import snakeLightRaw from '../assets/snake-light.svg?raw';
 import readmeRaw from '../README.md?raw';
 import updateScriptRaw from '../scripts/update.mjs?raw';
 import workflowRaw from '../.github/workflows/profile.yml?raw';
+import notifyWorkflowRaw from '../scripts/notify-profile.example.yml?raw';
 
 export interface KitAsset {
   path: string;
@@ -27,9 +28,11 @@ export interface KitAsset {
   description: string;
 }
 
+export const USERNAME = 'tricticle';
 export const README_RAW = readmeRaw;
 export const UPDATE_SCRIPT_RAW = updateScriptRaw;
 export const WORKFLOW_RAW = workflowRaw;
+export const NOTIFY_WORKFLOW_RAW = notifyWorkflowRaw;
 
 export const KIT_ASSETS: KitAsset[] = [
   {
@@ -44,9 +47,9 @@ export const KIT_ASSETS: KitAsset[] = [
     path: 'assets/marquee.svg',
     previewUrl: marqueeUrl,
     raw: marqueeRaw,
-    title: 'Stack Marquee',
+    title: 'Dynamic Stack Marquee',
     dimensions: '900 × 62',
-    description: 'Seamless scrolling Liquid Glass ribbon displaying your full updated technical stack.',
+    description: 'Dynamically generated from real GitHub repository languages and topics on every sync.',
   },
   {
     path: 'assets/experience.svg',
@@ -60,25 +63,25 @@ export const KIT_ASSETS: KitAsset[] = [
     path: 'assets/top-projects.svg',
     previewUrl: topProjectsUrl,
     raw: topProjectsRaw,
-    title: 'Top Projects',
+    title: 'Dynamic Top Projects',
     dimensions: '900 × 260',
-    description: 'Three refractive glass cards: VELoop Rewards, DEV Toolz Pro, and neXTwi.',
+    description: 'Automatically ranked by GitHub stars, forks, and recent push date.',
   },
   {
     path: 'assets/recent-repos.svg',
     previewUrl: recentReposUrl,
     raw: recentReposRaw,
-    title: 'Recently Active Repos',
-    dimensions: '900 × 218',
-    description: 'Rebuilt automatically every 6 hours by scripts/update.mjs from live GitHub pushes.',
+    title: 'Recently Updated Code',
+    dimensions: '900 × 266',
+    description: 'Shows latest commit message, changed files, +add / -del line diffs, and short SHA.',
   },
   {
     path: 'assets/stats.svg',
     previewUrl: statsUrl,
     raw: statsRaw,
-    title: 'Numbers Row',
+    title: 'Dynamic Numbers Row',
     dimensions: '900 × 128',
-    description: 'Summary row updated by scripts/update.mjs with repos, stars, contributions, and streak.',
+    description: 'Live public repos, stars earned, yearly contributions, and current streak.',
   },
   {
     path: 'assets/snake-dark.svg',
@@ -86,7 +89,7 @@ export const KIT_ASSETS: KitAsset[] = [
     raw: snakeDarkRaw,
     title: 'Contribution Snake (Dark)',
     dimensions: '900 × 170',
-    description: 'Preview snake for GitHub dark mode; replaced with your live graph by Platane/snk.',
+    description: 'Replaced with your live contribution graph by Platane/snk in GitHub Actions.',
   },
   {
     path: 'assets/snake-light.svg',
@@ -94,7 +97,7 @@ export const KIT_ASSETS: KitAsset[] = [
     raw: snakeLightRaw,
     title: 'Contribution Snake (Light)',
     dimensions: '900 × 170',
-    description: 'Preview snake for GitHub light mode; replaced with your live graph by Platane/snk.',
+    description: 'Replaced with your live contribution graph by Platane/snk in GitHub Actions.',
   },
 ];
 
@@ -120,64 +123,4 @@ export const SOCIAL_BADGES = [
   { label: 'Replit', href: 'https://replit.com/@tricticle', logo: 'replit', color: 'bae6fd' },
   { label: 'Email', href: 'mailto:tricticle@gmail.com', logo: 'gmail', color: 'e0f2fe' },
   { label: 'Links', href: 'https://zaap.bio/tricticle', logo: 'linktree', color: '7dd3fc' },
-];
-
-export const FULL_STACK_LINE = [
-  'JavaScript (ES6+)',
-  'TypeScript',
-  'PHP',
-  'HTML5',
-  'CSS3',
-  'SQL',
-  'React',
-  'Next.js',
-  'Node.js',
-  'Express.js',
-  'Tailwind CSS',
-  'Bootstrap',
-  'jQuery',
-  'MongoDB',
-  'Mongoose',
-  'PostgreSQL (Neon)',
-  'Drizzle ORM',
-  'REST APIs',
-  'Serverless Functions',
-  'Auth0',
-  'Better Auth',
-  'Docker',
-  'CI/CD',
-  'Git',
-  'GitHub',
-  'Vercel',
-  'Render',
-  'Netlify',
-  'Cloudflare',
-  'Technical SEO',
-  'GEO',
-  'AEO',
-];
-
-export const TOP_PROJECT_LINKS = [
-  {
-    name: 'VELoop Rewards',
-    live: 'https://veloopappleworm.vercel.app',
-    code: 'https://github.com/tricticle/veloop_APPLE_WORM',
-  },
-  {
-    name: 'DEV Toolz Pro',
-    live: 'https://developer-toolz.onrender.com',
-    code: 'https://github.com/tricticle/developer_tools',
-  },
-  {
-    name: 'neXTwi',
-    live: 'https://nextwi.vercel.app',
-    code: 'https://github.com/tricticle/neXTwi',
-  },
-];
-
-export const RECENT_REPO_LINKS = [
-  { name: 'veloop_APPLE_WORM', lang: 'TypeScript', href: 'https://github.com/tricticle/veloop_APPLE_WORM' },
-  { name: 'developer_tools', lang: 'PHP', href: 'https://github.com/tricticle/developer_tools' },
-  { name: 'neXTwi', lang: 'JavaScript', href: 'https://github.com/tricticle/neXTwi' },
-  { name: 'tricticle', lang: 'SVG', href: 'https://github.com/tricticle/tricticle' },
 ];

@@ -4,7 +4,7 @@
 
 <br />
 
-<img src="assets/marquee.svg" alt="Technical stack marquee" width="100%" />
+<img src="assets/marquee.svg" alt="Dynamic technical stack marquee" width="100%" />
 
 <br /><br />
 
@@ -27,8 +27,6 @@
 
 Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fast, and secure web applications across **Next.js, React, Node.js, PostgreSQL (Neon), MongoDB, PHP, and Docker**. Previously shipped **36+ production websites** at Softweb and engineered the server-authoritative **VELoop Rewards / Apple Worm Adventure** platform.
 
-**Stack:** `JavaScript (ES6+)` · `TypeScript` · `PHP` · `HTML5` · `CSS3` · `SQL` · `React` · `Next.js` · `Node.js` · `Express.js` · `Tailwind CSS` · `Bootstrap` · `jQuery` · `MongoDB` · `Mongoose` · `PostgreSQL (Neon)` · `Drizzle ORM` · `REST APIs` · `Serverless Functions` · `Auth0` · `Better Auth` · `Docker` · `CI/CD` · `Git` · `GitHub` · `Vercel` · `Render` · `Netlify` · `Cloudflare` · `Technical SEO` · `GEO` · `AEO`
-
 ---
 
 ### Experience & Education
@@ -41,43 +39,37 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 ### Top Projects
 
-Featured full-stack builds & developer tools
+Dynamically ranked by GitHub stars, forks, and recent activity
 
 <div align="center">
-  <img src="assets/top-projects.svg" alt="Top Projects: VELoop Rewards, DEV Toolz Pro, neXTwi" width="100%" />
+  <img src="assets/top-projects.svg" alt="Dynamically synced top projects" width="100%" />
 </div>
 
-<!--TOP:START-->
 <p align="center">
-  <b>VELoop Rewards</b> — <a href="https://veloopappleworm.vercel.app">Live</a> · <a href="https://github.com/tricticle/veloop_APPLE_WORM">Code</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <b>DEV Toolz Pro</b> — <a href="https://developer-toolz.onrender.com">Live</a> · <a href="https://github.com/tricticle/developer_tools">Code</a>
-  &nbsp;&nbsp;|&nbsp;&nbsp;
-  <b>neXTwi</b> — <a href="https://nextwi.vercel.app">Live</a> · <a href="https://github.com/tricticle/neXTwi">Code</a>
-</p>
+<!--TOP:START-->
+<sub>Populated automatically by GitHub Actions on the first sync.</sub>
 <!--TOP:END-->
+</p>
 
 ---
 
-### Recently Active
+### Recently Updated Code
 
-Most recently pushed repositories
+Latest pushed commits, changed files, and line diffs across repositories
 
 <div align="center">
-  <img src="assets/recent-repos.svg" alt="Recently active GitHub repositories" width="100%" />
+  <img src="assets/recent-repos.svg" alt="Recently updated repositories and commit diffs" width="100%" />
 </div>
 
-<p align="center">
 <!--RECENT:START-->
-<a href="https://github.com/tricticle/veloop_APPLE_WORM"><b>veloop_APPLE_WORM</b></a> (TypeScript) &nbsp;·&nbsp; <a href="https://github.com/tricticle/developer_tools"><b>developer_tools</b></a> (PHP) &nbsp;·&nbsp; <a href="https://github.com/tricticle/neXTwi"><b>neXTwi</b></a> (JavaScript) &nbsp;·&nbsp; <a href="https://github.com/tricticle/tricticle"><b>tricticle</b></a> (SVG)
+<sub>Populated automatically by GitHub Actions on the first sync.</sub>
 <!--RECENT:END-->
-</p>
 
 ---
 
 ### Numbers
 
-Websites shipped, public repos, stars earned, contributions and day streak
+Public repos, stars earned, yearly contributions, and current day streak
 
 <div align="center">
   <img src="assets/stats.svg" alt="Developer numbers summary" width="100%" />
@@ -85,7 +77,7 @@ Websites shipped, public repos, stars earned, contributions and day streak
 
 <p align="center">
 <!--STATS:START-->
-<sub><b>36+</b> production client websites shipped · live GitHub stats refresh via Actions</sub>
+<sub>Populated automatically by GitHub Actions on the first sync.</sub>
 <!--STATS:END-->
 </p>
 
@@ -104,5 +96,7 @@ Websites shipped, public repos, stars earned, contributions and day streak
 <br />
 
 <div align="center">
-  <sub>Cards, numbers, and the contribution snake refresh automatically every 6 hours via GitHub Actions.</sub>
+<!--UPDATED:START-->
+<sub>Auto-synced on every push & hourly via GitHub Actions.</sub>
+<!--UPDATED:END-->
 </div>

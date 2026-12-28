@@ -1,16 +1,35 @@
-name: Update profile
+name: Sync profile dynamically
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/marquee.svg"
+      - "assets/top-projects.svg"
+      - "assets/recent-repos.svg"
+      - "assets/stats.svg"
+      - "assets/snake-light.svg"
+      - "assets/snake-dark.svg"
   schedule:
-    - cron: "0 */6 * * *"
+    # Auto-polls every hour so pushes to any other repo appear automatically
+    - cron: "0 * * * *"
+  repository_dispatch:
+    # Optional instant trigger from any project repo's workflow
+    types: [project-push]
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-sync
+  cancel-in-progress: true
+
 jobs:
-  update:
+  sync:
     runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,7 +39,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Refresh Liquid Glass profile SVGs and README
+      - name: Dynamically sync SVGs, latest commits, diffs, and README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: tricticle
@@ -34,10 +53,10 @@ jobs:
             assets/snake-light.svg?palette=github-light&color_snake=#2563eb&color_dots=#e2e8f0,#93c5fd,#60a5fa,#3b82f6,#1d4ed8
             assets/snake-dark.svg?palette=github-dark&color_snake=#bae6fd&color_dots=#162238,#1d4ed8,#2563eb,#60a5fa,#e0f2fe
 
-      - name: Commit and push updated files
+      - name: Commit and push updated profile files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/recent-repos.svg assets/stats.svg assets/snake-light.svg assets/snake-dark.svg
-          git diff --cached --quiet || git commit -m "chore: refresh Liquid Glass profile SVGs"
+          git add README.md assets/marquee.svg assets/top-projects.svg assets/recent-repos.svg assets/stats.svg assets/snake-light.svg assets/snake-dark.svg
+          git diff --cached --quiet || git commit -m "chore: dynamic profile sync [skip ci]"
           git push
