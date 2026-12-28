@@ -32,9 +32,9 @@
     <rect width="640" height="58" fill="url(#mqbg_light)" />
     <rect width="640" height="58" fill="url(#mqg_light)" />
     <g class="track">
-      <text x="0" y="35" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   Next.js   ·   React   ·   Node.js   ·   Express.js   ·   PostgreSQL   ·   Drizzle ORM   ·   MongoDB   ·   PHP   ·   Docker   ·   CI/CD   ·   Technical SEO   ·   </text>
-      <text x="1833" y="35" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   Next.js   ·   React   ·   Node.js   ·   Express.js   ·   PostgreSQL   ·   Drizzle ORM   ·   MongoDB   ·   PHP   ·   Docker   ·   CI/CD   ·   Technical SEO   ·   </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1833 0" dur="32s" repeatCount="indefinite" />
+      <text x="0" y="35" class="label" xml:space="preserve">JavaScript   ·   HTML   ·   TypeScript   ·   CSS   ·   Nunjucks   ·   Dockerfile   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   </text>
+      <text x="2812" y="35" class="label" xml:space="preserve">JavaScript   ·   HTML   ·   TypeScript   ·   CSS   ·   Nunjucks   ·   Dockerfile   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-2812 0" dur="32s" repeatCount="indefinite" />
     </g>
     <rect x="0" y="0" width="56" height="58" fill="url(#mqfl_light)" />
     <rect x="584" y="0" width="56" height="58" fill="url(#mqfr_light)" />

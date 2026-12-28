@@ -53,7 +53,7 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--TOP:START-->
-<a href="https://github.com/tricticle/wallipy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-1-light.svg" /><img alt="wallipy" src="assets/top-1-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/neXTwi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-2-light.svg" /><img alt="neXTwi" src="assets/top-2-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/wallipy-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-3-light.svg" /><img alt="wallipy-server" src="assets/top-3-dark.svg" width="280" /></picture></a>
+<a href="https://github.com/tricticle/wallipy"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-1-light.svg" /><img alt="wallipy — 6 stars" src="assets/top-1-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/neXTwi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-2-light.svg" /><img alt="neXTwi — 2 stars" src="assets/top-2-dark.svg" width="280" /></picture></a> <a href="https://github.com/tricticle/wallipy-server"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/top-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/top-3-light.svg" /><img alt="wallipy-server — 1 stars" src="assets/top-3-dark.svg" width="280" /></picture></a>
 <!--TOP:END-->
 </div>
 
@@ -63,7 +63,7 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--RECENT:START-->
-<a href="https://github.com/tricticle/tricticle/commit/eb106184547f5e1d172cc5aaa4c4d0f021d4ed8b"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-1-light.svg" /><img alt="tricticle latest commit" src="assets/recent-1-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/developer_tools/commit/dc50a9854f3be2b6f4098913850b06efc74b92b2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-2-light.svg" /><img alt="developer_tools latest commit" src="assets/recent-2-dark.svg" width="400" /></picture></a>
+<a href="https://github.com/tricticle/tricticle/commit/a236b2f02f7c475a1b72382643b4ef43938d5bc6"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-1-light.svg" /><img alt="tricticle latest commit" src="assets/recent-1-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/developer_tools/commit/dc50a9854f3be2b6f4098913850b06efc74b92b2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-2-light.svg" /><img alt="developer_tools latest commit" src="assets/recent-2-dark.svg" width="400" /></picture></a>
 <a href="https://github.com/tricticle/retrotitles/commit/170268895be9d7a3504cc59ead524d8b7af556b3"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-3-light.svg" /><img alt="retrotitles latest commit" src="assets/recent-3-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/veloop_APPLE_WORM/commit/0beabe2033d64a2cc019ffd008c028cdda50df4e"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-4-light.svg" /><img alt="veloop_APPLE_WORM latest commit" src="assets/recent-4-dark.svg" width="400" /></picture></a>
 <!--RECENT:END-->
 </div>
@@ -120,6 +120,6 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--UPDATED:START-->
-<sub>Auto-synced on every push &amp; hourly via GitHub Actions · Last sync: <b>28 Dec 2026, 08:13 PM IST</b></sub>
+<sub>Auto-synced on every push &amp; hourly via GitHub Actions · Last sync: <b>28 Dec 2026, 08:19 PM IST</b></sub>
 <!--UPDATED:END-->
 </div>
