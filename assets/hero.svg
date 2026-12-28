@@ -143,7 +143,7 @@
     <rect x="64" y="182" width="568" height="40" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1" />
     <g class="mono" font-size="13.5" font-weight="500" fill="#e0f2fe">
       <text x="82" y="207" class="line l1">8 public repos · 9 stars · 257 contributions (1y)</text>
-      <text x="82" y="207" class="line l2">Latest push: tricticle · chore: dynamic profile sync [skip ci]</text>
+      <text x="82" y="207" class="line l2">Latest push: tricticle · refactor: update application branding…</text>
       <text x="82" y="207" class="line l3">Top stack: JavaScript · Docker &amp; CI/CD · 36+ production websites shipped</text>
       <text x="82" y="207" class="line l4">Technical SEO · GEO · AEO · Generative AI &amp; Digital Marketing</text>
     </g>
