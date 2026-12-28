@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Featured projects showcase">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-label="Dynamic top projects showcase">
   <defs>
-    <clipPath id="tpClip">
-      <rect x="0" y="0" width="900" height="260" rx="24" />
-    </clipPath>
+    <clipPath id="tpClip"><rect x="0" y="0" width="900" height="260" rx="24" /></clipPath>
     <linearGradient id="tpBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050a16" />
       <stop offset="100%" stop-color="#09152e" />
@@ -33,50 +31,39 @@
       .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
     </style>
   </defs>
-
   <g clip-path="url(#tpClip)">
     <rect width="900" height="260" fill="url(#tpBg)" />
-
-    <!-- Card 1: VELoop Rewards -->
     <g transform="translate(18, 20)">
       <rect width="278" height="220" rx="20" fill="url(#g1)" />
       <rect width="278" height="220" rx="20" fill="url(#cardGlass)" stroke="url(#cardStroke)" stroke-width="1.2" />
-      <text x="22" y="38" class="mono" font-size="10.5" fill="#7dd3fc">01 · GAME &amp; REWARDS</text>
-      <text x="22" y="70" class="sans" font-size="20" font-weight="700" fill="#ffffff">VELoop Rewards</text>
-      <text x="22" y="90" class="sans" font-size="12" font-weight="500" fill="#bae6fd">Apple Worm Adventure</text>
-      <text x="22" y="122" class="sans" font-size="12" fill="#cbd5e1">55 levels, daily challenge, offline</text>
-      <text x="22" y="140" class="sans" font-size="12" fill="#cbd5e1">PWA, dual currencies, wallet shop</text>
-      <text x="22" y="158" class="sans" font-size="12" fill="#cbd5e1">&amp; HMAC-secured admin console.</text>
+      <text x="22" y="38" class="mono" font-size="10.5" fill="#7dd3fc">01 · TOP STARRED</text>
+      <text x="22" y="70" class="sans" font-size="19" font-weight="700" fill="#ffffff">wallipy</text>
+      <text x="22" y="90" class="mono" font-size="11" fill="#bae6fd">4mo ago</text>
+      <text x="22" y="116" class="sans" font-size="12" fill="#cbd5e1">discover wallpaper using reddit</text>
+      <text x="22" y="134" class="sans" font-size="12" fill="#cbd5e1">api</text>
       <line x1="22" y1="178" x2="256" y2="178" stroke="#ffffff" stroke-opacity="0.12" />
-      <text x="22" y="199" class="mono" font-size="10.5" fill="#93c5fd">Next.js · TS · Drizzle · Neon PG</text>
+      <text x="22" y="199" class="mono" font-size="10.5" fill="#7dd3fc">JavaScript · ★ 6 · ⑂ 2 · 4mo ago</text>
     </g>
-
-    <!-- Card 2: DEV Toolz Pro -->
     <g transform="translate(311, 20)">
       <rect width="278" height="220" rx="20" fill="url(#g2)" />
       <rect width="278" height="220" rx="20" fill="url(#cardGlass)" stroke="url(#cardStroke)" stroke-width="1.2" />
-      <text x="22" y="38" class="mono" font-size="10.5" fill="#a5b4fc">02 · DEV &amp; SEO SUITE</text>
-      <text x="22" y="70" class="sans" font-size="20" font-weight="700" fill="#ffffff">DEV Toolz Pro</text>
-      <text x="22" y="90" class="sans" font-size="12" font-weight="500" fill="#c7d2fe">Privacy-First Toolkit</text>
-      <text x="22" y="122" class="sans" font-size="12" fill="#cbd5e1">35+ instant tools: SEO audits,</text>
-      <text x="22" y="140" class="sans" font-size="12" fill="#cbd5e1">DNS/WHOIS, QR, encoding, CSS</text>
-      <text x="22" y="158" class="sans" font-size="12" fill="#cbd5e1">generators &amp; network diagnostics.</text>
+      <text x="22" y="38" class="mono" font-size="10.5" fill="#a5b4fc">02 · TOP STARRED</text>
+      <text x="22" y="70" class="sans" font-size="19" font-weight="700" fill="#ffffff">neXTwi</text>
+      <text x="22" y="90" class="mono" font-size="11" fill="#bae6fd">5mo ago</text>
+      <text x="22" y="116" class="sans" font-size="12" fill="#cbd5e1">Twitter clone with Admin</text>
+      <text x="22" y="134" class="sans" font-size="12" fill="#cbd5e1">Dashboard and Geolocation</text>
       <line x1="22" y1="178" x2="256" y2="178" stroke="#ffffff" stroke-opacity="0.12" />
-      <text x="22" y="199" class="mono" font-size="10.5" fill="#a5b4fc">PHP · JavaScript · Docker · CI/CD</text>
+      <text x="22" y="199" class="mono" font-size="10.5" fill="#a5b4fc">JavaScript · ★ 2 · ⑂ 0 · 5mo ago</text>
     </g>
-
-    <!-- Card 3: neXTwi -->
     <g transform="translate(604, 20)">
       <rect width="278" height="220" rx="20" fill="url(#g3)" />
       <rect width="278" height="220" rx="20" fill="url(#cardGlass)" stroke="url(#cardStroke)" stroke-width="1.2" />
-      <text x="22" y="38" class="mono" font-size="10.5" fill="#93c5fd">03 · SOCIAL PLATFORM</text>
-      <text x="22" y="70" class="sans" font-size="20" font-weight="700" fill="#ffffff">neXTwi</text>
-      <text x="22" y="90" class="sans" font-size="12" font-weight="500" fill="#bae6fd">Full-Stack Twitter Clone</text>
-      <text x="22" y="122" class="sans" font-size="12" fill="#cbd5e1">Microblogging with Auth0 login,</text>
-      <text x="22" y="140" class="sans" font-size="12" fill="#cbd5e1">feeds, geolocation &amp; admin user</text>
-      <text x="22" y="158" class="sans" font-size="12" fill="#cbd5e1">moderation on serverless APIs.</text>
+      <text x="22" y="38" class="mono" font-size="10.5" fill="#93c5fd">03 · TOP STARRED</text>
+      <text x="22" y="70" class="sans" font-size="19" font-weight="700" fill="#ffffff">wallipy-server</text>
+      <text x="22" y="90" class="mono" font-size="11" fill="#bae6fd">5mo ago</text>
+      <text x="22" y="116" class="sans" font-size="12" fill="#cbd5e1">Open-source repository on GitHub.</text>
       <line x1="22" y1="178" x2="256" y2="178" stroke="#ffffff" stroke-opacity="0.12" />
-      <text x="22" y="199" class="mono" font-size="10.5" fill="#93c5fd">React · Express · MongoDB · Auth0</text>
+      <text x="22" y="199" class="mono" font-size="10.5" fill="#93c5fd">JavaScript · ★ 1 · ⑂ 0 · 5mo ago</text>
     </g>
   </g>
 </svg>

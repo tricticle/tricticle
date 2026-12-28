@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img" aria-label="Developer metrics summary">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img" aria-label="Dynamic developer metrics summary">
   <defs>
-    <clipPath id="stClip">
-      <rect x="0" y="0" width="900" height="128" rx="24" />
-    </clipPath>
+    <clipPath id="stClip"><rect x="0" y="0" width="900" height="128" rx="24" /></clipPath>
     <linearGradient id="stBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060c1b" />
       <stop offset="50%" stop-color="#0d1c3b" />
@@ -22,28 +20,21 @@
       .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
     </style>
   </defs>
-
   <g clip-path="url(#stClip)">
     <rect width="900" height="128" fill="url(#stBg)" />
     <rect x="14" y="14" width="872" height="100" rx="20" fill="url(#stGlass)" stroke="url(#stEdge)" stroke-width="1.2" />
-
     <g transform="translate(14, 14)">
-      <!-- Vertical hairlines -->
       <line x1="218" y1="22" x2="218" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
       <line x1="436" y1="22" x2="436" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
       <line x1="654" y1="22" x2="654" y2="78" stroke="#ffffff" stroke-opacity="0.12" />
-
-      <text x="109" y="42" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Websites Shipped</text>
-      <text x="109" y="75" text-anchor="middle" class="mono" font-size="28" font-weight="600" fill="#ffffff">36+</text>
-
-      <text x="327" y="42" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text>
-      <text x="327" y="75" text-anchor="middle" class="mono" font-size="28" font-weight="600" fill="#e0f2fe">Live Sync</text>
-
-      <text x="545" y="42" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Stars Earned</text>
-      <text x="545" y="75" text-anchor="middle" class="mono" font-size="28" font-weight="600" fill="#e0f2fe">Live Sync</text>
-
-      <text x="763" y="42" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Day Streak</text>
-      <text x="763" y="75" text-anchor="middle" class="mono" font-size="28" font-weight="600" fill="#bae6fd">Live Sync</text>
+      <text x="109" y="40" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Public Repos</text>
+      <text x="109" y="76" text-anchor="middle" class="mono" font-size="30" font-weight="600" fill="#ffffff">8</text>
+      <text x="327" y="40" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Stars Earned</text>
+      <text x="327" y="76" text-anchor="middle" class="mono" font-size="30" font-weight="600" fill="#e0f2fe">9</text>
+      <text x="545" y="40" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Contributions (1y)</text>
+      <text x="545" y="76" text-anchor="middle" class="mono" font-size="30" font-weight="600" fill="#bae6fd">0</text>
+      <text x="763" y="40" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#94a3b8">Current Streak</text>
+      <text x="763" y="76" text-anchor="middle" class="mono" font-size="30" font-weight="600" fill="#7dd3fc">0d</text>
     </g>
   </g>
 </svg>

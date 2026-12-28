@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="Technical stack marquee">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="62" viewBox="0 0 900 62" role="img" aria-label="Dynamic tech stack marquee">
   <defs>
-    <clipPath id="railClip">
-      <rect x="1" y="1" width="898" height="60" rx="20" />
-    </clipPath>
+    <clipPath id="railClip"><rect x="1" y="1" width="898" height="60" rx="20" /></clipPath>
     <linearGradient id="railBg" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#071022" />
       <stop offset="50%" stop-color="#0e1e3f" />
@@ -41,17 +39,14 @@
       }
     </style>
   </defs>
-
   <g clip-path="url(#railClip)">
-    <rect x="0" y="0" width="900" height="62" fill="url(#railBg)" />
-    <rect x="0" y="0" width="900" height="62" fill="url(#railGlass)" />
-
+    <rect width="900" height="62" fill="url(#railBg)" />
+    <rect width="900" height="62" fill="url(#railGlass)" />
     <g class="track">
-      <text x="0" y="36" class="label" xml:space="preserve">JavaScript (ES6+)   ·   TypeScript   ·   React   ·   Next.js   ·   Node.js   ·   Express.js   ·   PHP   ·   SQL   ·   PostgreSQL (Neon)   ·   Drizzle ORM   ·   MongoDB   ·   Mongoose   ·   Tailwind CSS   ·   Docker   ·   CI/CD   ·   Auth0   ·   Better Auth   ·   REST APIs   ·   Serverless   ·   Vercel   ·   Render   ·   Netlify   ·   Cloudflare   ·   Technical SEO   ·   GEO   ·   AEO   ·   </text>
-      <text x="1960" y="36" class="label" xml:space="preserve">JavaScript (ES6+)   ·   TypeScript   ·   React   ·   Next.js   ·   Node.js   ·   Express.js   ·   PHP   ·   SQL   ·   PostgreSQL (Neon)   ·   Drizzle ORM   ·   MongoDB   ·   Mongoose   ·   Tailwind CSS   ·   Docker   ·   CI/CD   ·   Auth0   ·   Better Auth   ·   REST APIs   ·   Serverless   ·   Vercel   ·   Render   ·   Netlify   ·   Cloudflare   ·   Technical SEO   ·   GEO   ·   AEO   ·   </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1960 0" dur="36s" repeatCount="indefinite" />
+      <text x="0" y="36" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   eleventy   ·   netlify   ·   Next.js   ·   Node.js   ·   Express.js   ·   </text>
+      <text x="2610" y="36" class="label" xml:space="preserve">JavaScript   ·   TypeScript   ·   HTML   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   eleventy   ·   netlify   ·   Next.js   ·   Node.js   ·   Express.js   ·   </text>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-2610 0" dur="34s" repeatCount="indefinite" />
     </g>
-
     <rect x="0" y="0" width="76" height="62" fill="url(#fadeLeft)" />
     <rect x="824" y="0" width="76" height="62" fill="url(#fadeRight)" />
   </g>
