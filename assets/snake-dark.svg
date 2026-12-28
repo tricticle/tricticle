@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" role="img" aria-label="Contribution snake preview (dark mode)">
+  <defs>
+    <clipPath id="snkD">
+      <rect x="0" y="0" width="900" height="170" rx="22" />
+    </clipPath>
+    <linearGradient id="snkBgD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="100%" stop-color="#0b1732" />
+    </linearGradient>
+    <linearGradient id="snkEdgeD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.22" />
+    </linearGradient>
+    <filter id="glowSnake" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#snkD)">
+    <rect width="900" height="170" fill="url(#snkBgD)" />
+    <rect x="14" y="14" width="872" height="142" rx="18" fill="#ffffff" fill-opacity="0.045" stroke="url(#snkEdgeD)" stroke-width="1.1" />
+
+    <!-- Subtle contribution grid backdrop (36 cols x 7 rows) -->
+    <g transform="translate(154, 34)" fill-opacity="0.85">
+      <path d="
+        M0,0 h11 v11 h-11 z M16,0 h11 v11 h-11 z M32,0 h11 v11 h-11 z M48,0 h11 v11 h-11 z M64,0 h11 v11 h-11 z M80,0 h11 v11 h-11 z M96,0 h11 v11 h-11 z M112,0 h11 v11 h-11 z M128,0 h11 v11 h-11 z M144,0 h11 v11 h-11 z M160,0 h11 v11 h-11 z M176,0 h11 v11 h-11 z M192,0 h11 v11 h-11 z M208,0 h11 v11 h-11 z M224,0 h11 v11 h-11 z M240,0 h11 v11 h-11 z M256,0 h11 v11 h-11 z M272,0 h11 v11 h-11 z M288,0 h11 v11 h-11 z M304,0 h11 v11 h-11 z M320,0 h11 v11 h-11 z M336,0 h11 v11 h-11 z M352,0 h11 v11 h-11 z M368,0 h11 v11 h-11 z M384,0 h11 v11 h-11 z M400,0 h11 v11 h-11 z M416,0 h11 v11 h-11 z M432,0 h11 v11 h-11 z M448,0 h11 v11 h-11 z M464,0 h11 v11 h-11 z M480,0 h11 v11 h-11 z M496,0 h11 v11 h-11 z M512,0 h11 v11 h-11 z M528,0 h11 v11 h-11 z M544,0 h11 v11 h-11 z M560,0 h11 v11 h-11 z M576,0 h11 v11 h-11 z
+        M0,16 h11 v11 h-11 z M16,16 h11 v11 h-11 z M32,16 h11 v11 h-11 z M48,16 h11 v11 h-11 z M64,16 h11 v11 h-11 z M80,16 h11 v11 h-11 z M96,16 h11 v11 h-11 z M112,16 h11 v11 h-11 z M128,16 h11 v11 h-11 z M144,16 h11 v11 h-11 z M160,16 h11 v11 h-11 z M176,16 h11 v11 h-11 z M192,16 h11 v11 h-11 z M208,16 h11 v11 h-11 z M224,16 h11 v11 h-11 z M240,16 h11 v11 h-11 z M256,16 h11 v11 h-11 z M272,16 h11 v11 h-11 z M288,16 h11 v11 h-11 z M304,16 h11 v11 h-11 z M320,16 h11 v11 h-11 z M336,16 h11 v11 h-11 z M352,16 h11 v11 h-11 z M368,16 h11 v11 h-11 z M384,16 h11 v11 h-11 z M400,16 h11 v11 h-11 z M416,16 h11 v11 h-11 z M432,16 h11 v11 h-11 z M448,16 h11 v11 h-11 z M464,16 h11 v11 h-11 z M480,16 h11 v11 h-11 z M496,16 h11 v11 h-11 z M512,16 h11 v11 h-11 z M528,16 h11 v11 h-11 z M544,16 h11 v11 h-11 z M560,16 h11 v11 h-11 z M576,16 h11 v11 h-11 z
+        M0,32 h11 v11 h-11 z M16,32 h11 v11 h-11 z M32,32 h11 v11 h-11 z M48,32 h11 v11 h-11 z M64,32 h11 v11 h-11 z M80,32 h11 v11 h-11 z M96,32 h11 v11 h-11 z M112,32 h11 v11 h-11 z M128,32 h11 v11 h-11 z M144,32 h11 v11 h-11 z M160,32 h11 v11 h-11 z M176,32 h11 v11 h-11 z M192,32 h11 v11 h-11 z M208,32 h11 v11 h-11 z M224,32 h11 v11 h-11 z M240,32 h11 v11 h-11 z M256,32 h11 v11 h-11 z M272,32 h11 v11 h-11 z M288,32 h11 v11 h-11 z M304,32 h11 v11 h-11 z M320,32 h11 v11 h-11 z M336,32 h11 v11 h-11 z M352,32 h11 v11 h-11 z M368,32 h11 v11 h-11 z M384,32 h11 v11 h-11 z M400,32 h11 v11 h-11 z M416,32 h11 v11 h-11 z M432,32 h11 v11 h-11 z M448,32 h11 v11 h-11 z M464,32 h11 v11 h-11 z M480,32 h11 v11 h-11 z M496,32 h11 v11 h-11 z M512,32 h11 v11 h-11 z M528,32 h11 v11 h-11 z M544,32 h11 v11 h-11 z M560,32 h11 v11 h-11 z M576,32 h11 v11 h-11 z
+        M0,48 h11 v11 h-11 z M16,48 h11 v11 h-11 z M32,48 h11 v11 h-11 z M48,48 h11 v11 h-11 z M64,48 h11 v11 h-11 z M80,48 h11 v11 h-11 z M96,48 h11 v11 h-11 z M112,48 h11 v11 h-11 z M128,48 h11 v11 h-11 z M144,48 h11 v11 h-11 z M160,48 h11 v11 h-11 z M176,48 h11 v11 h-11 z M192,48 h11 v11 h-11 z M208,48 h11 v11 h-11 z M224,48 h11 v11 h-11 z M240,48 h11 v11 h-11 z M256,48 h11 v11 h-11 z M272,48 h11 v11 h-11 z M288,48 h11 v11 h-11 z M304,48 h11 v11 h-11 z M320,48 h11 v11 h-11 z M336,48 h11 v11 h-11 z M352,48 h11 v11 h-11 z M368,48 h11 v11 h-11 z M384,48 h11 v11 h-11 z M400,48 h11 v11 h-11 z M416,48 h11 v11 h-11 z M432,48 h11 v11 h-11 z M448,48 h11 v11 h-11 z M464,48 h11 v11 h-11 z M480,48 h11 v11 h-11 z M496,48 h11 v11 h-11 z M512,48 h11 v11 h-11 z M528,48 h11 v11 h-11 z M544,48 h11 v11 h-11 z M560,48 h11 v11 h-11 z M576,48 h11 v11 h-11 z
+        M0,64 h11 v11 h-11 z M16,64 h11 v11 h-11 z M32,64 h11 v11 h-11 z M48,64 h11 v11 h-11 z M64,64 h11 v11 h-11 z M80,64 h11 v11 h-11 z M96,64 h11 v11 h-11 z M112,64 h11 v11 h-11 z M128,64 h11 v11 h-11 z M144,64 h11 v11 h-11 z M160,64 h11 v11 h-11 z M176,64 h11 v11 h-11 z M192,64 h11 v11 h-11 z M208,64 h11 v11 h-11 z M224,64 h11 v11 h-11 z M240,64 h11 v11 h-11 z M256,64 h11 v11 h-11 z M272,64 h11 v11 h-11 z M288,64 h11 v11 h-11 z M304,64 h11 v11 h-11 z M320,64 h11 v11 h-11 z M336,64 h11 v11 h-11 z M352,64 h11 v11 h-11 z M368,64 h11 v11 h-11 z M384,64 h11 v11 h-11 z M400,64 h11 v11 h-11 z M416,64 h11 v11 h-11 z M432,64 h11 v11 h-11 z M448,64 h11 v11 h-11 z M464,64 h11 v11 h-11 z M480,64 h11 v11 h-11 z M496,64 h11 v11 h-11 z M512,64 h11 v11 h-11 z M528,64 h11 v11 h-11 z M544,64 h11 v11 h-11 z M560,64 h11 v11 h-11 z M576,64 h11 v11 h-11 z
+        M0,80 h11 v11 h-11 z M16,80 h11 v11 h-11 z M32,80 h11 v11 h-11 z M48,80 h11 v11 h-11 z M64,80 h11 v11 h-11 z M80,80 h11 v11 h-11 z M96,80 h11 v11 h-11 z M112,80 h11 v11 h-11 z M128,80 h11 v11 h-11 z M144,80 h11 v11 h-11 z M160,80 h11 v11 h-11 z M176,80 h11 v11 h-11 z M192,80 h11 v11 h-11 z M208,80 h11 v11 h-11 z M224,80 h11 v11 h-11 z M240,80 h11 v11 h-11 z M256,80 h11 v11 h-11 z M272,80 h11 v11 h-11 z M288,80 h11 v11 h-11 z M304,80 h11 v11 h-11 z M320,80 h11 v11 h-11 z M336,80 h11 v11 h-11 z M352,80 h11 v11 h-11 z M368,80 h11 v11 h-11 z M384,80 h11 v11 h-11 z M400,80 h11 v11 h-11 z M416,80 h11 v11 h-11 z M432,80 h11 v11 h-11 z M448,80 h11 v11 h-11 z M464,80 h11 v11 h-11 z M480,80 h11 v11 h-11 z M496,80 h11 v11 h-11 z M512,80 h11 v11 h-11 z M528,80 h11 v11 h-11 z M544,80 h11 v11 h-11 z M560,80 h11 v11 h-11 z M576,80 h11 v11 h-11 z
+      " fill="#172544" />
+
+      <!-- Accent sample lit squares -->
+      <rect x="64" y="16" width="11" height="11" rx="2.5" fill="#1d4ed8" />
+      <rect x="96" y="32" width="11" height="11" rx="2.5" fill="#3b82f6" />
+      <rect x="144" y="16" width="11" height="11" rx="2.5" fill="#60a5fa" />
+      <rect x="192" y="48" width="11" height="11" rx="2.5" fill="#2563eb" />
+      <rect x="256" y="32" width="11" height="11" rx="2.5" fill="#7dd3fc" />
+      <rect x="304" y="64" width="11" height="11" rx="2.5" fill="#3b82f6" />
+      <rect x="368" y="16" width="11" height="11" rx="2.5" fill="#60a5fa" />
+      <rect x="416" y="48" width="11" height="11" rx="2.5" fill="#93c5fd" />
+      <rect x="464" y="32" width="11" height="11" rx="2.5" fill="#2563eb" />
+      <rect x="512" y="16" width="11" height="11" rx="2.5" fill="#bae6fd" />
+      <rect x="544" y="64" width="11" height="11" rx="2.5" fill="#60a5fa" />
+
+      <!-- Animated liquid snake gliding smoothly -->
+      <g filter="url(#glowSnake)">
+        <rect x="0" y="32" width="11" height="11" rx="3" fill="#bae6fd" opacity="0.35">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 576,0; 576,32; 0,32; 0,0" dur="9s" repeatCount="indefinite" begin="0.36s" />
+        </rect>
+        <rect x="0" y="32" width="11" height="11" rx="3" fill="#7dd3fc" opacity="0.58">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 576,0; 576,32; 0,32; 0,0" dur="9s" repeatCount="indefinite" begin="0.24s" />
+        </rect>
+        <rect x="0" y="32" width="11" height="11" rx="3" fill="#93c5fd" opacity="0.82">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 576,0; 576,32; 0,32; 0,0" dur="9s" repeatCount="indefinite" begin="0.12s" />
+        </rect>
+        <rect x="0" y="32" width="11" height="11" rx="3" fill="#ffffff">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 576,0; 576,32; 0,32; 0,0" dur="9s" repeatCount="indefinite" begin="0s" />
+        </rect>
+      </g>
+    </g>
+
+    <text x="450" y="146" text-anchor="middle" class="mono" font-size="10.5" fill="#94a3b8">
+      Replaced automatically with your live GitHub contribution graph snake by .github/workflows/profile.yml
+    </text>
+  </g>
+</svg>

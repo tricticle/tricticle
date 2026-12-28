@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" role="img" aria-label="Recently active GitHub repositories">
+  <defs>
+    <clipPath id="rrClip">
+      <rect x="0" y="0" width="900" height="218" rx="24" />
+    </clipPath>
+    <linearGradient id="rrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a16" />
+      <stop offset="100%" stop-color="#0b1732" />
+    </linearGradient>
+    <linearGradient id="rrCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.03" />
+    </linearGradient>
+    <linearGradient id="rrEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.28" />
+    </linearGradient>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#rrClip)">
+    <rect width="900" height="218" fill="url(#rrBg)" />
+
+    <g transform="translate(18, 18)">
+      <rect width="424" height="84" rx="16" fill="url(#rrCard)" stroke="url(#rrEdge)" stroke-width="1.1" />
+      <text x="20" y="32" class="sans" font-size="15.5" font-weight="600" fill="#ffffff">veloop_APPLE_WORM</text>
+      <text x="404" y="31" text-anchor="end" class="mono" font-size="11" fill="#7dd3fc">TypeScript</text>
+      <text x="20" y="55" class="sans" font-size="12" fill="#cbd5e1">55-level puzzle platform &amp; rewarded-ad economy</text>
+    </g>
+
+    <g transform="translate(458, 18)">
+      <rect width="424" height="84" rx="16" fill="url(#rrCard)" stroke="url(#rrEdge)" stroke-width="1.1" />
+      <text x="20" y="32" class="sans" font-size="15.5" font-weight="600" fill="#ffffff">developer_tools</text>
+      <text x="404" y="31" text-anchor="end" class="mono" font-size="11" fill="#a5b4fc">PHP</text>
+      <text x="20" y="55" class="sans" font-size="12" fill="#cbd5e1">35+ instant developer, SEO &amp; network tools in Docker</text>
+    </g>
+
+    <g transform="translate(18, 116)">
+      <rect width="424" height="84" rx="16" fill="url(#rrCard)" stroke="url(#rrEdge)" stroke-width="1.1" />
+      <text x="20" y="32" class="sans" font-size="15.5" font-weight="600" fill="#ffffff">neXTwi</text>
+      <text x="404" y="31" text-anchor="end" class="mono" font-size="11" fill="#93c5fd">JavaScript</text>
+      <text x="20" y="55" class="sans" font-size="12" fill="#cbd5e1">Full-stack microblogging clone with Auth0 &amp; admin</text>
+    </g>
+
+    <g transform="translate(458, 116)">
+      <rect width="424" height="84" rx="16" fill="url(#rrCard)" stroke="url(#rrEdge)" stroke-width="1.1" />
+      <text x="20" y="32" class="sans" font-size="15.5" font-weight="600" fill="#ffffff">tricticle</text>
+      <text x="404" y="31" text-anchor="end" class="mono" font-size="11" fill="#bae6fd">SVG · Actions</text>
+      <text x="20" y="55" class="sans" font-size="12" fill="#cbd5e1">Liquid Glass GitHub profile README &amp; updater workflow</text>
+    </g>
+  </g>
+</svg>
