@@ -4,8 +4,6 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildDynamicMarqueeTerms,
-  escXml,
-  relativeDate,
   renderExperienceSvg,
   renderHeroSvg,
   renderMarqueeSvg,
@@ -13,7 +11,6 @@ import {
   renderSnakeSvg,
   renderStatsSvg,
   renderTopProjectsSvg,
-  truncate,
 } from './svgRenderers.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -305,43 +302,10 @@ async function main() {
     writeFile(resolve(ROOT, 'assets/snake-light.svg'), snakeLightSvg, 'utf8'),
   ]);
 
-  const topLinksMd = topRepos
-    .map((repo) => {
-      const liveUrl =
-        repo.homepage && String(repo.homepage).trim()
-          ? String(repo.homepage).startsWith('http')
-            ? String(repo.homepage).trim()
-            : `https://${String(repo.homepage).trim()}`
-          : null;
-      const livePart = liveUrl ? `<a href="${escXml(liveUrl)}">Live</a> · ` : '';
-      return `<b>${escXml(repo.name)}</b> — ${livePart}<a href="${escXml(repo.html_url)}">Code</a>`;
-    })
-    .join(' &nbsp;&nbsp;|&nbsp;&nbsp; ');
-
-  const recentTableRows = recentRepos
-    .map((r) => {
-      const c = r.latestCommit;
-      const fileLabel = c?.topFiles?.length ? c.topFiles.join(', ') : '—';
-      const commitCell = c
-        ? `<a href="${escXml(c.url)}"><code>${escXml(c.sha)}</code></a> ${escXml(truncate(c.message, 46))}`
-        : `pushed ${escXml(relativeDate(r.pushed_at))}`;
-      const diffCell = c ? `<code>+${c.additions} / -${c.deletions}</code>` : '—';
-      return `| <a href="${escXml(r.html_url)}"><b>${escXml(r.name)}</b></a> | ${commitCell} | <code>${escXml(truncate(fileLabel, 34))}</code> | ${diffCell} |`;
-    })
-    .join('\n');
-
-  const recentMd = `| Repository | Latest Update | Files Changed | Diff |
-| :--- | :--- | :--- | :--- |
-${recentTableRows}`;
-
-  const statsSummaryMd = `<sub><b>${publicRepos}</b> public repos · <b>${totalStars}</b> stars earned · <b>${data.contributionsTotal}</b> contributions (last year) · <b>${data.currentStreak}d</b> current streak</sub>`;
   const updatedMd = `<sub>Auto-synced on every push & hourly via GitHub Actions · Last sync: <b>${syncedAt}</b></sub>`;
 
   const readmePath = resolve(ROOT, 'README.md');
   let readme = await readFile(readmePath, 'utf8');
-  readme = replaceBlock(readme, 'TOP', topLinksMd);
-  readme = replaceBlock(readme, 'RECENT', recentMd);
-  readme = replaceBlock(readme, 'STATS', statsSummaryMd);
   readme = replaceBlock(readme, 'UPDATED', updatedMd);
   await writeFile(readmePath, readme, 'utf8');
 

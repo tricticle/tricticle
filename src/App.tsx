@@ -30,32 +30,9 @@ type ViewTab = 'preview' | 'markdown' | 'assets' | 'automation';
 type AutomationFile = 'script' | 'renderers' | 'workflow' | 'notify';
 
 interface LiveSnapshot {
-  publicRepos: number;
-  totalStars: number;
-  contributionsTotal: number;
-  currentStreak: number;
-  topRepos: SvgRepo[];
-  recentRepos: SvgRepo[];
   syncedAt: string;
   svgs: Record<AssetKey, string>;
   svgUrls: Record<AssetKey, string>;
-}
-
-function relativeTime(iso: string | null | undefined): string {
-  if (!iso) return 'recently';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'recently';
-  const mins = Math.floor((Date.now() - d.getTime()) / 60_000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return `${mins}m ago`;
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ago`;
-  const days = Math.floor(hrs / 24);
-  if (days === 1) return '1d ago';
-  if (days < 30) return `${days}d ago`;
-  const months = Math.floor(days / 30);
-  if (months < 12) return `${months}mo ago`;
-  return `${Math.floor(months / 12)}y ago`;
 }
 
 function computeStreaks(days: ContributionDay[]): { current: number; longest: number } {
@@ -289,12 +266,6 @@ export default function App() {
       };
 
       setLive({
-        publicRepos,
-        totalStars,
-        contributionsTotal,
-        currentStreak,
-        topRepos,
-        recentRepos,
         syncedAt,
         svgs,
         svgUrls,
@@ -504,148 +475,35 @@ export default function App() {
               <hr className="border-[#d0d7de] dark:border-[#21262d]" />
 
               <section className="space-y-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
-                    Top Projects
-                  </h2>
-                  <p className="text-sm text-[#656d76] dark:text-[#8b949e]">
-                    Dynamically ranked by GitHub stars, forks, and recent activity
-                  </p>
-                </div>
+                <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+                  Top Projects
+                </h2>
                 <img
                   src={activeSvgUrl('topProjects')}
                   alt="Dynamically regenerated top projects SVG"
                   className="block w-full rounded-[20px]"
                 />
-                {live && live.topRepos.length > 0 && (
-                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
-                    {live.topRepos.map((repo, idx) => {
-                      const liveUrl =
-                        repo.homepage && repo.homepage.trim()
-                          ? repo.homepage.startsWith('http')
-                            ? repo.homepage
-                            : `https://${repo.homepage}`
-                          : null;
-                      return (
-                        <span key={repo.name} className="inline-flex items-center gap-1.5">
-                          <strong className="text-[#1f2328] dark:text-[#e6edf3]">{repo.name}</strong>
-                          <span>—</span>
-                          {liveUrl && (
-                            <>
-                              <a
-                                href={liveUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="text-[#0969da] hover:underline dark:text-[#58a6ff]"
-                              >
-                                Live
-                              </a>
-                              <span>·</span>
-                            </>
-                          )}
-                          <a
-                            href={repo.html_url}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="text-[#0969da] hover:underline dark:text-[#58a6ff]"
-                          >
-                            Code
-                          </a>
-                          {idx < live.topRepos.length - 1 && (
-                            <span className="ml-2 text-[#d0d7de] dark:text-[#30363d]">|</span>
-                          )}
-                        </span>
-                      );
-                    })}
-                  </div>
-                )}
               </section>
 
               <hr className="border-[#d0d7de] dark:border-[#21262d]" />
 
               <section className="space-y-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
-                    Recently Updated Code
-                  </h2>
-                  <p className="text-sm text-[#656d76] dark:text-[#8b949e]">
-                    Latest pushed commits, changed files, and line diffs across repositories
-                  </p>
-                </div>
+                <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+                  Recently Updated Code
+                </h2>
                 <img
                   src={activeSvgUrl('recentRepos')}
                   alt="Dynamically regenerated recently updated repositories SVG"
                   className="block w-full rounded-[20px]"
                 />
-                {live && live.recentRepos.length > 0 && (
-                  <div className="overflow-x-auto rounded-lg border border-[#d0d7de] dark:border-[#30363d]">
-                    <table className="w-full text-left text-xs">
-                      <thead className="border-b border-[#d0d7de] bg-[#f6f8fa] text-[#57606a] dark:border-[#30363d] dark:bg-[#161b22] dark:text-[#8b949e]">
-                        <tr>
-                          <th className="px-3 py-2 font-semibold">Repository</th>
-                          <th className="px-3 py-2 font-semibold">Latest Update</th>
-                          <th className="px-3 py-2 font-semibold">Files Changed</th>
-                          <th className="px-3 py-2 font-semibold">Diff</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[#d0d7de] dark:divide-[#21262d]">
-                        {live.recentRepos.map((repo) => {
-                          const c = repo.latestCommit;
-                          return (
-                            <tr key={repo.name}>
-                              <td className="px-3 py-2 font-semibold whitespace-nowrap">
-                                <a
-                                  href={repo.html_url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="text-[#0969da] hover:underline dark:text-[#58a6ff]"
-                                >
-                                  {repo.name}
-                                </a>
-                              </td>
-                              <td className="max-w-[280px] truncate px-3 py-2">
-                                {c ? (
-                                  <>
-                                    <a
-                                      href={c.url}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      className="font-mono-code mr-1.5 text-[#0969da] hover:underline dark:text-[#58a6ff]"
-                                    >
-                                      {c.sha}
-                                    </a>
-                                    <span>{c.message}</span>
-                                  </>
-                                ) : (
-                                  `pushed ${relativeTime(repo.pushed_at)}`
-                                )}
-                              </td>
-                              <td className="font-mono-code max-w-[220px] truncate px-3 py-2 text-[#57606a] dark:text-[#8b949e]">
-                                {c?.topFiles?.length ? c.topFiles.join(', ') : '—'}
-                              </td>
-                              <td className="font-mono-code whitespace-nowrap px-3 py-2">
-                                {c ? `+${c.additions} / -${c.deletions}` : '—'}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
               </section>
 
               <hr className="border-[#d0d7de] dark:border-[#21262d]" />
 
               <section className="space-y-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
-                    Numbers
-                  </h2>
-                  <p className="text-sm text-[#656d76] dark:text-[#8b949e]">
-                    Public repos, stars earned, yearly contributions, and current day streak
-                  </p>
-                </div>
+                <h2 className="text-lg font-semibold text-[#1f2328] dark:text-[#e6edf3]">
+                  Numbers
+                </h2>
                 <img
                   src={activeSvgUrl('stats')}
                   alt="Dynamically regenerated developer metrics SVG"
