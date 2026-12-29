@@ -132,8 +132,8 @@ export const KIT_ASSET_PAIRS: KitAssetPair[] = [
     darkRaw: marqueeDarkRaw,
     lightRaw: marqueeLightRaw,
     title: 'Dynamic Stack Marquee',
-    dimensions: '640 × 58',
-    description: 'Ranked live from your byte-weighted languages and repository topics.',
+    dimensions: '640 × 104',
+    description: 'Seamless dual-row infinite chip marquee with pulsing dots, aurora orbs, glass sheen, and animated rim.',
   },
   {
     key: 'experience',

@@ -305,28 +305,107 @@ export function renderHeroSvg(
 `;
 }
 
+function resolveChipColor(label = '', idx = 0) {
+  const exact = Object.entries(LANGUAGE_COLORS).find(
+    ([k]) => k.toLowerCase() === label.toLowerCase(),
+  );
+  if (exact) return exact[1];
+  const fallback = ['#38bdf8', '#818cf8', '#22d3ee', '#60a5fa', '#34d399', '#a78bfa'];
+  return fallback[idx % fallback.length];
+}
+
+function buildMarqueeChipRow(terms, y, height, fontSize, gap, p, rowKey, mode) {
+  const safe = terms.length > 0 ? terms : ['Next.js', 'React', 'TypeScript', 'Node.js'];
+  const charW = fontSize * 0.62;
+  const padLeft = 28;
+  const padRight = 16;
+
+  // Ensure a single sequence is comfortably wider than the 640px capsule
+  let seq = [...safe];
+  const calcWidth = (list) =>
+    list.reduce((sum, label) => sum + Math.round(label.length * charW + padLeft + padRight) + gap, 0);
+  while (calcWidth(seq) < 760) {
+    seq = [...seq, ...safe];
+  }
+
+  let cursor = 0;
+  const chips = seq.map((rawLabel, idx) => {
+    const label = rawLabel.replace(/-/g, ' ');
+    const width = Math.round(label.length * charW + padLeft + padRight);
+    const x = cursor;
+    cursor += width + gap;
+    const color = resolveChipColor(rawLabel, idx + (rowKey === 'r2' ? 3 : 0));
+    const dotDelay = ((idx % 6) * 0.45).toFixed(2);
+    const textY = Math.round(y + height / 2 + fontSize * 0.34);
+    const dotY = Math.round(y + height / 2);
+
+    return `<g transform="translate(${x}, ${y})">
+        <rect width="${width}" height="${height}" rx="${Math.round(height / 2)}" fill="${p.pillBg}" stroke="${p.pillEdge}" stroke-width="1" />
+        <line x1="${Math.round(height / 2)}" y1="1" x2="${width - Math.round(height / 2)}" y2="1" stroke="${p.isDark ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.85)'}" stroke-width="0.9" />
+        <circle cx="15" cy="${dotY - y}" r="3.4" fill="${color}">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="${dotDelay}s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="${dotDelay}s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="${textY - y}" class="chip">${escXml(label)}</text>
+      </g>`;
+  });
+
+  return {
+    loopWidth: cursor,
+    markup: chips.join('\n        '),
+  };
+}
+
 export function renderMarqueeSvg(terms = [], mode = 'dark') {
   const p = themePalette(mode);
   const safeTerms = terms.length > 0 ? terms : buildDynamicMarqueeTerms([]);
-  const line = `${safeTerms.join('   ·   ')}   ·   `;
-  const estimatedWidth = Math.max(1050, Math.round(line.length * 8.9));
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="58" viewBox="0 0 640 58" role="img" aria-label="Dynamic tech stack marquee">
+  // Split into two balanced counter-scrolling rows for depth
+  const row1Terms = safeTerms.filter((_, i) => i % 2 === 0);
+  const row2Terms = safeTerms.filter((_, i) => i % 2 === 1);
+  if (row2Terms.length < 4) row2Terms.push(...safeTerms.slice(0, 4));
+
+  const r1 = buildMarqueeChipRow(row1Terms, 13, 34, 13.5, 10, p, 'r1', mode);
+  const r2 = buildMarqueeChipRow(row2Terms, 57, 34, 13.5, 10, p, 'r2', mode);
+
+  const dur1 = Math.max(22, Math.round(r1.loopWidth / 34));
+  const dur2 = Math.max(26, Math.round(r2.loopWidth / 28));
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="104" viewBox="0 0 640 104" role="img" aria-label="Infinite animated tech stack marquee">
   <defs>
-    <clipPath id="mq_${mode}"><rect x="1" y="1" width="638" height="56" rx="18" /></clipPath>
-    <linearGradient id="mqbg_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <clipPath id="mq_${mode}"><rect x="1" y="1" width="638" height="102" rx="22" /></clipPath>
+    <linearGradient id="mqbg_${mode}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="${p.bgA}" />
       <stop offset="50%" stop-color="${p.bgB}" />
-      <stop offset="100%" stop-color="${p.bgA}" />
+      <stop offset="100%" stop-color="${p.bgC}" />
     </linearGradient>
     <linearGradient id="mqg_${mode}" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="${p.glassA}" />
       <stop offset="100%" stop-color="${p.glassB}" />
     </linearGradient>
-    <linearGradient id="mqe_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <radialGradient id="mqo1_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb1}" stop-opacity="${p.isDark ? '0.58' : '0.42'}" />
+      <stop offset="100%" stop-color="${p.orb1}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mqo2_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb2}" stop-opacity="${p.isDark ? '0.46' : '0.38'}" />
+      <stop offset="100%" stop-color="${p.orb2}" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mqo3_${mode}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="${p.orb3}" stop-opacity="${p.isDark ? '0.42' : '0.34'}" />
+      <stop offset="100%" stop-color="${p.orb3}" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mqsheen_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="${p.isDark ? '0.2' : '0.5'}" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mqe_${mode}" x1="-50%" y1="0%" x2="50%" y2="0%">
       <stop offset="0%" stop-color="${p.edgeB}" />
       <stop offset="50%" stop-color="${p.edgeA}" />
       <stop offset="100%" stop-color="${p.edgeB}" />
+      <animate attributeName="x1" values="-100%;100%" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0%;200%" dur="6s" repeatCount="indefinite" />
     </linearGradient>
     <linearGradient id="mqfl_${mode}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="${p.fade}" stop-opacity="1" />
@@ -336,23 +415,74 @@ export function renderMarqueeSvg(terms = [], mode = 'dark') {
       <stop offset="0%" stop-color="${p.fade}" stop-opacity="0" />
       <stop offset="100%" stop-color="${p.fade}" stop-opacity="1" />
     </linearGradient>
+    <filter id="mqblur_${mode}" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20" />
+    </filter>
     <style>
-      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: ${p.title}; letter-spacing: 0.2px; }
-      @media (prefers-reduced-motion: reduce) { .track { transform: translateX(0) !important; } }
+      .chip { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: ${p.title}; letter-spacing: 0.15px; }
+      .mq-row1 { animation: mq_left_${mode} ${dur1}s linear infinite; will-change: transform; }
+      .mq-row2 { animation: mq_right_${mode} ${dur2}s linear infinite; will-change: transform; }
+      @keyframes mq_left_${mode} {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-${r1.loopWidth}px); }
+      }
+      @keyframes mq_right_${mode} {
+        0% { transform: translateX(-${r2.loopWidth}px); }
+        100% { transform: translateX(0px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mq-row1, .mq-row2 { animation: none !important; transform: translateX(0) !important; }
+      }
     </style>
   </defs>
   <g clip-path="url(#mq_${mode})">
-    <rect width="640" height="58" fill="url(#mqbg_${mode})" />
-    <rect width="640" height="58" fill="url(#mqg_${mode})" />
-    <g class="track">
-      <text x="0" y="35" class="label" xml:space="preserve">${escXml(line)}</text>
-      <text x="${estimatedWidth}" y="35" class="label" xml:space="preserve">${escXml(line)}</text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-${estimatedWidth} 0" dur="32s" repeatCount="indefinite" />
+    <rect width="640" height="104" fill="url(#mqbg_${mode})" />
+
+    <!-- Animated ambient liquid aurora orbs -->
+    <g filter="url(#mqblur_${mode})">
+      <circle cx="110" cy="36" r="88" fill="url(#mqo1_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 220,24; 100,-12; 0,0" dur="14s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="520" cy="70" r="94" fill="url(#mqo2_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -240,-28; -90,14; 0,0" dur="17s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="320" cy="52" r="76" fill="url(#mqo3_${mode})">
+        <animateTransform attributeName="transform" type="translate" values="-80,10; 140,-14; -80,10" dur="12s" repeatCount="indefinite" />
+      </circle>
     </g>
-    <rect x="0" y="0" width="56" height="58" fill="url(#mqfl_${mode})" />
-    <rect x="584" y="0" width="56" height="58" fill="url(#mqfr_${mode})" />
+
+    <rect width="640" height="104" fill="url(#mqg_${mode})" />
+
+    <!-- Row 1: mathematically seamless infinite scroll LEFT -->
+    <g class="mq-row1">
+      <g transform="translate(0, 0)">
+        ${r1.markup}
+      </g>
+      <g transform="translate(${r1.loopWidth}, 0)">
+        ${r1.markup}
+      </g>
+    </g>
+
+    <!-- Row 2: mathematically seamless counter-scroll RIGHT -->
+    <g class="mq-row2" opacity="${p.isDark ? '0.92' : '0.95'}">
+      <g transform="translate(0, 0)">
+        ${r2.markup}
+      </g>
+      <g transform="translate(${r2.loopWidth}, 0)">
+        ${r2.markup}
+      </g>
+    </g>
+
+    <!-- Sweeping diagonal glass specular sheen -->
+    <rect x="-180" y="-12" width="140" height="130" fill="url(#mqsheen_${mode})" transform="skewX(-20)">
+      <animateTransform attributeName="transform" type="translate" values="-180,0; 820,0; 820,0" keyTimes="0;0.48;1" dur="6.5s" repeatCount="indefinite" additive="sum" />
+    </rect>
+
+    <!-- Soft capsule edge fades -->
+    <rect x="0" y="0" width="52" height="104" fill="url(#mqfl_${mode})" />
+    <rect x="588" y="0" width="52" height="104" fill="url(#mqfr_${mode})" />
   </g>
-  <rect x="1" y="1" width="638" height="56" rx="18" fill="none" stroke="url(#mqe_${mode})" stroke-width="1.25" />
+  <rect x="1" y="1" width="638" height="102" rx="22" fill="none" stroke="url(#mqe_${mode})" stroke-width="1.35" />
 </svg>
 `;
 }

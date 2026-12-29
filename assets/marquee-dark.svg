@@ -1,19 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="58" viewBox="0 0 640 58" role="img" aria-label="Dynamic tech stack marquee">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="104" viewBox="0 0 640 104" role="img" aria-label="Infinite animated tech stack marquee">
   <defs>
-    <clipPath id="mq_dark"><rect x="1" y="1" width="638" height="56" rx="18" /></clipPath>
-    <linearGradient id="mqbg_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+    <clipPath id="mq_dark"><rect x="1" y="1" width="638" height="102" rx="22" /></clipPath>
+    <linearGradient id="mqbg_dark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#050914" />
       <stop offset="50%" stop-color="#0c1b3a" />
-      <stop offset="100%" stop-color="#050914" />
+      <stop offset="100%" stop-color="#060c1a" />
     </linearGradient>
     <linearGradient id="mqg_dark" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
       <stop offset="100%" stop-color="rgba(186,230,253,0.04)" />
     </linearGradient>
-    <linearGradient id="mqe_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+    <radialGradient id="mqo1_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mqo2_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.46" />
+      <stop offset="100%" stop-color="#67e8f9" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="mqo3_dark" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mqsheen_dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="mqe_dark" x1="-50%" y1="0%" x2="50%" y2="0%">
       <stop offset="0%" stop-color="rgba(186,230,253,0.18)" />
       <stop offset="50%" stop-color="rgba(255,255,255,0.52)" />
       <stop offset="100%" stop-color="rgba(186,230,253,0.18)" />
+      <animate attributeName="x1" values="-100%;100%" dur="6s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0%;200%" dur="6s" repeatCount="indefinite" />
     </linearGradient>
     <linearGradient id="mqfl_dark" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#071022" stop-opacity="1" />
@@ -23,21 +42,428 @@
       <stop offset="0%" stop-color="#071022" stop-opacity="0" />
       <stop offset="100%" stop-color="#071022" stop-opacity="1" />
     </linearGradient>
+    <filter id="mqblur_dark" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="20" />
+    </filter>
     <style>
-      .label { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 600; fill: #ffffff; letter-spacing: 0.2px; }
-      @media (prefers-reduced-motion: reduce) { .track { transform: translateX(0) !important; } }
+      .chip { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #ffffff; letter-spacing: 0.15px; }
+      .mq-row1 { animation: mq_left_dark 38s linear infinite; will-change: transform; }
+      .mq-row2 { animation: mq_right_dark 45s linear infinite; will-change: transform; }
+      @keyframes mq_left_dark {
+        0% { transform: translateX(0px); }
+        100% { transform: translateX(-1286px); }
+      }
+      @keyframes mq_right_dark {
+        0% { transform: translateX(-1268px); }
+        100% { transform: translateX(0px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mq-row1, .mq-row2 { animation: none !important; transform: translateX(0) !important; }
+      }
     </style>
   </defs>
   <g clip-path="url(#mq_dark)">
-    <rect width="640" height="58" fill="url(#mqbg_dark)" />
-    <rect width="640" height="58" fill="url(#mqg_dark)" />
-    <g class="track">
-      <text x="0" y="35" class="label" xml:space="preserve">JavaScript   ·   HTML   ·   TypeScript   ·   CSS   ·   Nunjucks   ·   Dockerfile   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   </text>
-      <text x="2812" y="35" class="label" xml:space="preserve">JavaScript   ·   HTML   ·   TypeScript   ·   CSS   ·   Nunjucks   ·   Dockerfile   ·   mongodb   ·   mongoose   ·   react   ·   reddit   ·   reddit-api   ·   vercel   ·   vercel-serverless   ·   vercel-serverless-functions   ·   website   ·   twitter   ·   twitter-api   ·   twitter-clone   ·   blog   ·   cms   ·   </text>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-2812 0" dur="32s" repeatCount="indefinite" />
+    <rect width="640" height="104" fill="url(#mqbg_dark)" />
+
+    <!-- Animated ambient liquid aurora orbs -->
+    <g filter="url(#mqblur_dark)">
+      <circle cx="110" cy="36" r="88" fill="url(#mqo1_dark)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; 220,24; 100,-12; 0,0" dur="14s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="520" cy="70" r="94" fill="url(#mqo2_dark)">
+        <animateTransform attributeName="transform" type="translate" values="0,0; -240,-28; -90,14; 0,0" dur="17s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="320" cy="52" r="76" fill="url(#mqo3_dark)">
+        <animateTransform attributeName="transform" type="translate" values="-80,10; 140,-14; -80,10" dur="12s" repeatCount="indefinite" />
+      </circle>
     </g>
-    <rect x="0" y="0" width="56" height="58" fill="url(#mqfl_dark)" />
-    <rect x="584" y="0" width="56" height="58" fill="url(#mqfr_dark)" />
+
+    <rect width="640" height="104" fill="url(#mqg_dark)" />
+
+    <!-- Row 1: mathematically seamless infinite scroll LEFT -->
+    <g class="mq-row1">
+      <g transform="translate(0, 0)">
+        <g transform="translate(0, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f59e0b">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">JavaScript</text>
+      </g>
+        <g transform="translate(138, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">TypeScript</text>
+      </g>
+        <g transform="translate(276, 13)">
+        <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">Nunjucks</text>
+      </g>
+        <g transform="translate(397, 13)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">mongodb</text>
+      </g>
+        <g transform="translate(510, 13)">
+        <rect width="86" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="69" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#34d399">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">react</text>
+      </g>
+        <g transform="translate(606, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">reddit api</text>
+      </g>
+        <g transform="translate(744, 13)">
+        <rect width="186" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="169" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel serverless</text>
+      </g>
+        <g transform="translate(940, 13)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#818cf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">website</text>
+      </g>
+        <g transform="translate(1053, 13)">
+        <rect width="136" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="119" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter api</text>
+      </g>
+        <g transform="translate(1199, 13)">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">blog</text>
+      </g>
+      </g>
+      <g transform="translate(1286, 0)">
+        <g transform="translate(0, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f59e0b">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">JavaScript</text>
+      </g>
+        <g transform="translate(138, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">TypeScript</text>
+      </g>
+        <g transform="translate(276, 13)">
+        <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">Nunjucks</text>
+      </g>
+        <g transform="translate(397, 13)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">mongodb</text>
+      </g>
+        <g transform="translate(510, 13)">
+        <rect width="86" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="69" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#34d399">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">react</text>
+      </g>
+        <g transform="translate(606, 13)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">reddit api</text>
+      </g>
+        <g transform="translate(744, 13)">
+        <rect width="186" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="169" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel serverless</text>
+      </g>
+        <g transform="translate(940, 13)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#818cf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">website</text>
+      </g>
+        <g transform="translate(1053, 13)">
+        <rect width="136" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="119" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter api</text>
+      </g>
+        <g transform="translate(1199, 13)">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">blog</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- Row 2: mathematically seamless counter-scroll RIGHT -->
+    <g class="mq-row2" opacity="0.92">
+      <g transform="translate(0, 0)">
+        <g transform="translate(0, 57)">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f97316">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">HTML</text>
+      </g>
+        <g transform="translate(87, 57)">
+        <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">CSS</text>
+      </g>
+        <g transform="translate(166, 57)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#0ea5e9">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">Dockerfile</text>
+      </g>
+        <g transform="translate(304, 57)">
+        <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">mongoose</text>
+      </g>
+        <g transform="translate(425, 57)">
+        <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#818cf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">reddit</text>
+      </g>
+        <g transform="translate(529, 57)">
+        <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel</text>
+      </g>
+        <g transform="translate(633, 57)">
+        <rect width="270" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="253" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel serverless functions</text>
+      </g>
+        <g transform="translate(913, 57)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#34d399">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter</text>
+      </g>
+        <g transform="translate(1026, 57)">
+        <rect width="153" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="136" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter clone</text>
+      </g>
+        <g transform="translate(1189, 57)">
+        <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">cms</text>
+      </g>
+      </g>
+      <g transform="translate(1268, 0)">
+        <g transform="translate(0, 57)">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f97316">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">HTML</text>
+      </g>
+        <g transform="translate(87, 57)">
+        <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">CSS</text>
+      </g>
+        <g transform="translate(166, 57)">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#0ea5e9">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">Dockerfile</text>
+      </g>
+        <g transform="translate(304, 57)">
+        <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">mongoose</text>
+      </g>
+        <g transform="translate(425, 57)">
+        <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#818cf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.80s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">reddit</text>
+      </g>
+        <g transform="translate(529, 57)">
+        <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="2.25s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel</text>
+      </g>
+        <g transform="translate(633, 57)">
+        <rect width="270" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="253" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">vercel serverless functions</text>
+      </g>
+        <g transform="translate(913, 57)">
+        <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#34d399">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter</text>
+      </g>
+        <g transform="translate(1026, 57)">
+        <rect width="153" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="136" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.90s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">twitter clone</text>
+      </g>
+        <g transform="translate(1189, 57)">
+        <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+        <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.28)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
+          <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+          <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="1.35s" repeatCount="indefinite" />
+        </circle>
+        <text x="26" y="22" class="chip">cms</text>
+      </g>
+      </g>
+    </g>
+
+    <!-- Sweeping diagonal glass specular sheen -->
+    <rect x="-180" y="-12" width="140" height="130" fill="url(#mqsheen_dark)" transform="skewX(-20)">
+      <animateTransform attributeName="transform" type="translate" values="-180,0; 820,0; 820,0" keyTimes="0;0.48;1" dur="6.5s" repeatCount="indefinite" additive="sum" />
+    </rect>
+
+    <!-- Soft capsule edge fades -->
+    <rect x="0" y="0" width="52" height="104" fill="url(#mqfl_dark)" />
+    <rect x="588" y="0" width="52" height="104" fill="url(#mqfr_dark)" />
   </g>
-  <rect x="1" y="1" width="638" height="56" rx="18" fill="none" stroke="url(#mqe_dark)" stroke-width="1.25" />
+  <rect x="1" y="1" width="638" height="102" rx="22" fill="none" stroke="url(#mqe_dark)" stroke-width="1.35" />
 </svg>
