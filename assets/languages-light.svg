@@ -30,9 +30,9 @@
       <rect x="40.0" y="74" width="276.1" height="18" fill="#f59e0b" />
       <rect x="316.1" y="74" width="139.4" height="18" fill="#f97316" />
       <rect x="455.5" y="74" width="96.9" height="18" fill="#3b82f6" />
-      <rect x="552.4" y="74" width="47.0" height="18" fill="#38bdf8" />
-      <rect x="599.4" y="74" width="4.0" height="18" fill="#64748b" />
-      <rect x="603.4" y="74" width="4.0" height="18" fill="#0ea5e9" />
+      <rect x="552.4" y="74" width="46.5" height="18" fill="#38bdf8" />
+      <rect x="598.9" y="74" width="4.0" height="18" fill="#64748b" />
+      <rect x="602.9" y="74" width="4.0" height="18" fill="#0ea5e9" />
     </g>
     <circle cx="47" cy="127" r="6" fill="#f59e0b" />
     <text x="62" y="132" class="sans" font-size="16" font-weight="600" fill="#0f172a">JavaScript</text>
@@ -45,7 +45,7 @@
     <text x="306" y="166" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#475569">17.3%</text>
     <circle cx="337" cy="161" r="6" fill="#38bdf8" />
     <text x="352" y="166" class="sans" font-size="16" font-weight="600" fill="#0f172a">CSS</text>
-    <text x="596" y="166" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#475569">8.4%</text>
+    <text x="596" y="166" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#475569">8.3%</text>
     <circle cx="47" cy="195" r="6" fill="#64748b" />
     <text x="62" y="200" class="sans" font-size="16" font-weight="600" fill="#0f172a">Nunjucks</text>
     <text x="306" y="200" text-anchor="end" class="mono" font-size="15" font-weight="500" fill="#475569">0.1%</text>
