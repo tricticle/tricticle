@@ -87,7 +87,7 @@
     <rect x="46" y="192" width="548" height="46" rx="14" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1.1" />
     <g class="mono" font-size="15.5" font-weight="500" fill="#0f172a">
       <text x="64" y="220" class="line l1">8 repos · 9 stars · 262 commits (1y)</text>
-      <text x="64" y="220" class="line l2">Latest: tricticle · chore: regenerate dynam…</text>
+      <text x="64" y="220" class="line l2">Latest: tricticle · feat(marquee): enhance…</text>
       <text x="64" y="220" class="line l3">JavaScript · Docker · CI/CD · 36+ sites shipped</text>
       <text x="64" y="220" class="line l4">Technical SEO · GEO · AEO · Gen AI</text>
     </g>
