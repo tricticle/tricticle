@@ -26,7 +26,7 @@
     <!-- Top Card: Experience -->
     <rect x="18" y="18" width="604" height="270" rx="22" fill="url(#egf_dark)" stroke="url(#ege_dark)" stroke-width="1.2" />
     <text x="42" y="52" class="sans" font-size="13.5" font-weight="700" letter-spacing="0.8" fill="#7dd3fc">EXPERIENCE</text>
-    <text x="598" y="52" text-anchor="end" class="mono" font-size="11.5" fill="#94a3b8">30 Dec 2026, 04:04 AM IST</text>
+    <text x="598" y="52" text-anchor="end" class="mono" font-size="11.5" fill="#94a3b8">30 Dec 2026, 08:44 AM IST</text>
 
     <text x="42" y="88" class="sans" font-size="22" font-weight="700" fill="#ffffff">VELoop Rewards</text>
     <text x="598" y="86" text-anchor="end" class="mono" font-size="12.5" fill="#7dd3fc">Nov – Dec 2026</text>
