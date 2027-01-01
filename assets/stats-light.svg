@@ -30,8 +30,8 @@
     <text x="480" y="54" text-anchor="middle" class="sans" font-size="15" font-weight="500" fill="#475569">Stars Earned</text>
     <text x="480" y="98" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="#1d4ed8">9</text>
     <text x="160" y="162" text-anchor="middle" class="sans" font-size="15" font-weight="500" fill="#475569">Contributions (1y)</text>
-    <text x="160" y="206" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="#4338ca">267</text>
+    <text x="160" y="206" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="#4338ca">283</text>
     <text x="480" y="162" text-anchor="middle" class="sans" font-size="15" font-weight="500" fill="#475569">Current Streak</text>
-    <text x="480" y="206" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="#0f172a">1d</text>
+    <text x="480" y="206" text-anchor="middle" class="mono" font-size="42" font-weight="700" fill="#0f172a">2d</text>
   </g>
 </svg>
