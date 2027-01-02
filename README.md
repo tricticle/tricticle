@@ -63,7 +63,7 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--RECENT:START-->
-<a href="https://github.com/tricticle/tricticle/commit/c6bd109642fa3a9df2b14c1a2a7a983ee1ef55ff"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-1-light.svg" /><img alt="tricticle latest commit" src="assets/recent-1-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/retrotitles/commit/a5a16e8c32bfb70f284ecae22576220ac5191646"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-2-light.svg" /><img alt="retrotitles latest commit" src="assets/recent-2-dark.svg" width="400" /></picture></a>
+<a href="https://github.com/tricticle/retrotitles/commit/260d35c0de7d57313278f1248642f63a4992eb6d"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-1-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-1-light.svg" /><img alt="retrotitles latest commit" src="assets/recent-1-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/tricticle/commit/c214d9bedf6226418d372dd0087a78b926e66b17"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-2-light.svg" /><img alt="tricticle latest commit" src="assets/recent-2-dark.svg" width="400" /></picture></a>
 <a href="https://github.com/tricticle/developer_tools/commit/dc50a9854f3be2b6f4098913850b06efc74b92b2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-3-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-3-light.svg" /><img alt="developer_tools latest commit" src="assets/recent-3-dark.svg" width="400" /></picture></a> <a href="https://github.com/tricticle/veloop_APPLE_WORM/commit/0beabe2033d64a2cc019ffd008c028cdda50df4e"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/recent-4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/recent-4-light.svg" /><img alt="veloop_APPLE_WORM latest commit" src="assets/recent-4-dark.svg" width="400" /></picture></a>
 <!--RECENT:END-->
 </div>
@@ -120,6 +120,6 @@ Full stack web developer based in **Vapi, Gujarat, India**. I build reliable, fa
 
 <div align="center">
 <!--UPDATED:START-->
-<sub>Auto-synced on every push &amp; hourly via GitHub Actions · Last sync: <b>02 Jan 2027, 05:57 AM IST</b></sub>
+<sub>Auto-synced on every push &amp; hourly via GitHub Actions · Last sync: <b>02 Jan 2027, 12:58 PM IST</b></sub>
 <!--UPDATED:END-->
 </div>

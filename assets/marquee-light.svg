@@ -47,14 +47,14 @@
     </filter>
     <style>
       .chip { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: #0f172a; letter-spacing: 0.15px; }
-      .mq-row1 { animation: mq_left_light 38s linear infinite; will-change: transform; }
-      .mq-row2 { animation: mq_right_light 45s linear infinite; will-change: transform; }
+      .mq-row1 { animation: mq_left_light 36s linear infinite; will-change: transform; }
+      .mq-row2 { animation: mq_right_light 47s linear infinite; will-change: transform; }
       @keyframes mq_left_light {
         0% { transform: translateX(0px); }
-        100% { transform: translateX(-1286px); }
+        100% { transform: translateX(-1235px); }
       }
       @keyframes mq_right_light {
-        0% { transform: translateX(-1268px); }
+        0% { transform: translateX(-1319px); }
         100% { transform: translateX(0px); }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -93,15 +93,15 @@
         <text x="26" y="22" class="chip">JavaScript</text>
       </g>
         <g transform="translate(138, 13)">
-        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
-        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
-        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f97316">
           <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
           <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
         </circle>
-        <text x="26" y="22" class="chip">TypeScript</text>
+        <text x="26" y="22" class="chip">HTML</text>
       </g>
-        <g transform="translate(276, 13)">
+        <g transform="translate(225, 13)">
         <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -110,7 +110,7 @@
         </circle>
         <text x="26" y="22" class="chip">Nunjucks</text>
       </g>
-        <g transform="translate(397, 13)">
+        <g transform="translate(346, 13)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -119,7 +119,7 @@
         </circle>
         <text x="26" y="22" class="chip">mongodb</text>
       </g>
-        <g transform="translate(510, 13)">
+        <g transform="translate(459, 13)">
         <rect width="86" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="69" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#34d399">
@@ -128,7 +128,7 @@
         </circle>
         <text x="26" y="22" class="chip">react</text>
       </g>
-        <g transform="translate(606, 13)">
+        <g transform="translate(555, 13)">
         <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
@@ -137,7 +137,7 @@
         </circle>
         <text x="26" y="22" class="chip">reddit api</text>
       </g>
-        <g transform="translate(744, 13)">
+        <g transform="translate(693, 13)">
         <rect width="186" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="169" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -146,7 +146,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel serverless</text>
       </g>
-        <g transform="translate(940, 13)">
+        <g transform="translate(889, 13)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#818cf8">
@@ -155,7 +155,7 @@
         </circle>
         <text x="26" y="22" class="chip">website</text>
       </g>
-        <g transform="translate(1053, 13)">
+        <g transform="translate(1002, 13)">
         <rect width="136" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="119" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -164,7 +164,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter api</text>
       </g>
-        <g transform="translate(1199, 13)">
+        <g transform="translate(1148, 13)">
         <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -174,7 +174,7 @@
         <text x="26" y="22" class="chip">blog</text>
       </g>
       </g>
-      <g transform="translate(1286, 0)">
+      <g transform="translate(1235, 0)">
         <g transform="translate(0, 13)">
         <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
@@ -185,15 +185,15 @@
         <text x="26" y="22" class="chip">JavaScript</text>
       </g>
         <g transform="translate(138, 13)">
-        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
-        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
-        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
+        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
+        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#f97316">
           <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
           <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.45s" repeatCount="indefinite" />
         </circle>
-        <text x="26" y="22" class="chip">TypeScript</text>
+        <text x="26" y="22" class="chip">HTML</text>
       </g>
-        <g transform="translate(276, 13)">
+        <g transform="translate(225, 13)">
         <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -202,7 +202,7 @@
         </circle>
         <text x="26" y="22" class="chip">Nunjucks</text>
       </g>
-        <g transform="translate(397, 13)">
+        <g transform="translate(346, 13)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -211,7 +211,7 @@
         </circle>
         <text x="26" y="22" class="chip">mongodb</text>
       </g>
-        <g transform="translate(510, 13)">
+        <g transform="translate(459, 13)">
         <rect width="86" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="69" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#34d399">
@@ -220,7 +220,7 @@
         </circle>
         <text x="26" y="22" class="chip">react</text>
       </g>
-        <g transform="translate(606, 13)">
+        <g transform="translate(555, 13)">
         <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
@@ -229,7 +229,7 @@
         </circle>
         <text x="26" y="22" class="chip">reddit api</text>
       </g>
-        <g transform="translate(744, 13)">
+        <g transform="translate(693, 13)">
         <rect width="186" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="169" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -238,7 +238,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel serverless</text>
       </g>
-        <g transform="translate(940, 13)">
+        <g transform="translate(889, 13)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#818cf8">
@@ -247,7 +247,7 @@
         </circle>
         <text x="26" y="22" class="chip">website</text>
       </g>
-        <g transform="translate(1053, 13)">
+        <g transform="translate(1002, 13)">
         <rect width="136" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="119" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -256,7 +256,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter api</text>
       </g>
-        <g transform="translate(1199, 13)">
+        <g transform="translate(1148, 13)">
         <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -272,15 +272,15 @@
     <g class="mq-row2" opacity="0.95">
       <g transform="translate(0, 0)">
         <g transform="translate(0, 57)">
-        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
-        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
-        <circle cx="15" cy="17" r="3.4" fill="#f97316">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
           <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
           <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
         </circle>
-        <text x="26" y="22" class="chip">HTML</text>
+        <text x="26" y="22" class="chip">TypeScript</text>
       </g>
-        <g transform="translate(87, 57)">
+        <g transform="translate(138, 57)">
         <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -289,7 +289,7 @@
         </circle>
         <text x="26" y="22" class="chip">CSS</text>
       </g>
-        <g transform="translate(166, 57)">
+        <g transform="translate(217, 57)">
         <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#0ea5e9">
@@ -298,7 +298,7 @@
         </circle>
         <text x="26" y="22" class="chip">Dockerfile</text>
       </g>
-        <g transform="translate(304, 57)">
+        <g transform="translate(355, 57)">
         <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -307,7 +307,7 @@
         </circle>
         <text x="26" y="22" class="chip">mongoose</text>
       </g>
-        <g transform="translate(425, 57)">
+        <g transform="translate(476, 57)">
         <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#818cf8">
@@ -316,7 +316,7 @@
         </circle>
         <text x="26" y="22" class="chip">reddit</text>
       </g>
-        <g transform="translate(529, 57)">
+        <g transform="translate(580, 57)">
         <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -325,7 +325,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel</text>
       </g>
-        <g transform="translate(633, 57)">
+        <g transform="translate(684, 57)">
         <rect width="270" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="253" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -334,7 +334,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel serverless functions</text>
       </g>
-        <g transform="translate(913, 57)">
+        <g transform="translate(964, 57)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#34d399">
@@ -343,7 +343,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter</text>
       </g>
-        <g transform="translate(1026, 57)">
+        <g transform="translate(1077, 57)">
         <rect width="153" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="136" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
@@ -352,7 +352,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter clone</text>
       </g>
-        <g transform="translate(1189, 57)">
+        <g transform="translate(1240, 57)">
         <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -362,17 +362,17 @@
         <text x="26" y="22" class="chip">cms</text>
       </g>
       </g>
-      <g transform="translate(1268, 0)">
+      <g transform="translate(1319, 0)">
         <g transform="translate(0, 57)">
-        <rect width="77" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
-        <line x1="17" y1="1" x2="60" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
-        <circle cx="15" cy="17" r="3.4" fill="#f97316">
+        <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
+        <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
+        <circle cx="15" cy="17" r="3.4" fill="#3b82f6">
           <animate attributeName="opacity" values="1;0.4;1" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
           <animate attributeName="r" values="3.2;4.1;3.2" dur="2.6s" begin="0.00s" repeatCount="indefinite" />
         </circle>
-        <text x="26" y="22" class="chip">HTML</text>
+        <text x="26" y="22" class="chip">TypeScript</text>
       </g>
-        <g transform="translate(87, 57)">
+        <g transform="translate(138, 57)">
         <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -381,7 +381,7 @@
         </circle>
         <text x="26" y="22" class="chip">CSS</text>
       </g>
-        <g transform="translate(166, 57)">
+        <g transform="translate(217, 57)">
         <rect width="128" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="111" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#0ea5e9">
@@ -390,7 +390,7 @@
         </circle>
         <text x="26" y="22" class="chip">Dockerfile</text>
       </g>
-        <g transform="translate(304, 57)">
+        <g transform="translate(355, 57)">
         <rect width="111" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="94" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
@@ -399,7 +399,7 @@
         </circle>
         <text x="26" y="22" class="chip">mongoose</text>
       </g>
-        <g transform="translate(425, 57)">
+        <g transform="translate(476, 57)">
         <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#818cf8">
@@ -408,7 +408,7 @@
         </circle>
         <text x="26" y="22" class="chip">reddit</text>
       </g>
-        <g transform="translate(529, 57)">
+        <g transform="translate(580, 57)">
         <rect width="94" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="77" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#22d3ee">
@@ -417,7 +417,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel</text>
       </g>
-        <g transform="translate(633, 57)">
+        <g transform="translate(684, 57)">
         <rect width="270" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="253" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#60a5fa">
@@ -426,7 +426,7 @@
         </circle>
         <text x="26" y="22" class="chip">vercel serverless functions</text>
       </g>
-        <g transform="translate(913, 57)">
+        <g transform="translate(964, 57)">
         <rect width="103" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="86" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#34d399">
@@ -435,7 +435,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter</text>
       </g>
-        <g transform="translate(1026, 57)">
+        <g transform="translate(1077, 57)">
         <rect width="153" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="136" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#a78bfa">
@@ -444,7 +444,7 @@
         </circle>
         <text x="26" y="22" class="chip">twitter clone</text>
       </g>
-        <g transform="translate(1189, 57)">
+        <g transform="translate(1240, 57)">
         <rect width="69" height="34" rx="17" fill="rgba(255,255,255,0.68)" stroke="rgba(37,99,235,0.18)" stroke-width="1" />
         <line x1="17" y1="1" x2="52" y2="1" stroke="rgba(255,255,255,0.85)" stroke-width="0.9" />
         <circle cx="15" cy="17" r="3.4" fill="#38bdf8">
